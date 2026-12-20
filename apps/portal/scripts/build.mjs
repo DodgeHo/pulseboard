@@ -549,6 +549,19 @@ await writeOutput("sitemap.xml", sitemap);
 await writeOutput("robots.txt", robots);
 await writeOutput("feed.xml", feed);
 
+// Standalone static tools are copied verbatim into their own route directories.
+// They are intentionally excluded from the sitemap: they are utilities, not archive pages.
+const standaloneTools = ["layoff-rights-check"];
+for (const tool of standaloneTools) {
+  const source = resolve(sourceRoot, tool, "index.html");
+  for (const root of [localRoot, deployRoot]) {
+    const target = resolve(root, tool, "index.html");
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, await readText(source), "utf8");
+    outputPaths.push(target);
+  }
+}
+
 for (const privateName of privateNames) {
   const escapedName = privateName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const privateUrlPattern = new RegExp(`https?://(?:www\\.)?github\\.com/DodgeHo/${escapedName}(?:[/?#\\s\"']|$)`, "i");

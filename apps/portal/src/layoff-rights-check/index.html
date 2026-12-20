@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f7">
+<title>离职权益自查 · 3 步看清你该拿什么</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+
+:root{
+  color-scheme:light;
+  --bg:#e8ecef;
+  --paper:#fbfaf6;
+  --ink:#20262b;
+  --ink2:#58636a;
+  --line:#cdd4d6;
+  --main:#2b6b73;
+  --main-deep:#205259;
+  --main-soft:#e7f0ee;
+  --warn:#a83224;
+  --warn-soft:#f7e9e4;
+  --law:#6c568a;
+  --law-soft:#f0ebf5;
+  --gold:#8a6524;
+  --gold-soft:#f7efdc;
+  --serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Cascadia Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(32,38,43,.035) 27px 28px);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.7;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+::selection{background:#cfe3e8;color:#10252c}
+[hidden]{display:none!important}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--warn);outline-offset:3px}
+.skip{position:fixed;left:-9999px;top:8px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none}
+.skip:focus{left:12px}
+
+.app{max-width:1240px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.rail{min-width:0}
+.brand h1{font-family:var(--serif);font-size:26px;line-height:1.25;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:13.5px;color:var(--ink2);margin:0;max-width:58ch;line-height:1.65}
+.progress{margin-top:18px}
+.progress ol{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.progress li{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid var(--ink2);border-radius:0;background:rgba(251,250,246,.75);font:700 12px/1.4 var(--mono);color:var(--ink2);white-space:normal}
+.progress li span{font:700 11px/1 var(--mono);color:var(--warn);letter-spacing:.06em}
+.progress li.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.progress li.active span{color:#f0b8ae}
+.rail-nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rail-nav button{min-height:40px;padding:8px 12px;border:1px solid var(--ink2);border-radius:0;background:transparent;color:var(--ink);font:700 12px/1.4 var(--mono);cursor:pointer}
+.rail-nav button:hover{color:var(--main);border-color:var(--main)}
+
+.main{min-width:0;width:100%;max-width:920px;margin:0 auto}
+.deck{background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--ink);border-radius:0;overflow:hidden}
+.view{padding:26px}
+.view[hidden]{display:none}
+.view.forward{animation:pageNext .22s cubic-bezier(.2,.8,.2,1) both}
+.view.backward{animation:pageBack .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageNext{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes pageBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+
+.tag{font:700 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--warn);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--warn);transform:rotate(45deg)}
+.q{font-family:var(--serif);font-size:22px;line-height:1.4;font-weight:700;margin:0 0 18px;letter-spacing:-.01em;color:var(--ink)}
+.q:focus{outline:none}
+.qblock{padding:16px 0;border-top:1px solid var(--line)}
+.qblock:first-child{border-top:0;padding-top:0}
+.opts{display:grid;gap:0}
+.opt{position:relative;display:block;width:100%;text-align:left;min-height:56px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 14px 12px 42px;font:500 15.5px/1.5 var(--sans);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.opt small{display:block;font-size:12.5px;color:var(--ink2);font-weight:400;margin-top:3px}
+.opt::before{content:"";position:absolute;left:14px;top:19px;width:11px;height:11px;border:1px solid var(--ink2);background:transparent}
+@media (hover:hover){.opt:hover{background:#f2f1e9}}
+.opt.on{background:var(--gold-soft);color:var(--ink);font-weight:700}
+.opt.on::before{background:var(--warn);border-color:var(--warn)}
+.opt.on small{color:var(--ink2)}
+.opt:active{background:#ebe7d9}
+
+.btn{display:block;width:100%;min-height:50px;background:var(--warn);color:#fff;border:1px solid var(--warn);border-radius:0;padding:12px 16px;font:700 15px/1.4 var(--sans);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+@media (hover:hover){
+  .btn:hover{background:#87281d;border-color:#87281d}
+  .btn.ghost:hover{background:#efede4;border-color:var(--ink)}
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#d8dcda;border-color:#d8dcda;color:#6d7676;cursor:not-allowed;transform:none}
+.view-actions{display:grid;gap:10px;margin-top:22px;padding-top:18px;border-top:2px solid var(--ink)}
+.view-actions .btn{margin-top:0}
+@media (min-width:560px){.view-actions{grid-auto-flow:column;grid-auto-columns:1fr}}
+@media (max-width:559px){
+  .view-actions{position:sticky;bottom:0;z-index:4;background:var(--paper);padding-bottom:max(4px,env(safe-area-inset-bottom))}
+}
+.resource-toggle{width:100%;min-height:48px;margin-top:12px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;font:700 14px/1.4 var(--sans);cursor:pointer}
+.resource-toggle:hover{background:#efede4}
+.resource-toggle:hover{border-color:var(--main)}
+
+.result-card{border:1px solid var(--ink);border-top:3px solid var(--warn);border-radius:0;overflow:hidden;margin:20px 0 0}
+.rc-head{padding:22px 18px;background:var(--gold-soft);border-bottom:2px solid var(--warn)}
+.rc-kicker{font:700 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--main)}
+.verdict{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.35;margin:9px 0 10px;letter-spacing:-.02em}
+.verdict.yes{color:var(--main-deep)}
+.verdict.maybe{color:var(--warn)}
+.verdict.no{color:var(--ink2)}
+.rc-note{font-size:14.5px;color:var(--ink2);line-height:1.75;max-width:70ch}
+.law-tag{display:inline-block;font-size:12px;color:var(--law);background:var(--law-soft);border-radius:0;padding:3px 8px;margin-top:9px;line-height:1.6}
+.rc-block{padding:18px;border-bottom:1px solid var(--line)}
+.rc-block.warn{background:var(--warn-soft)}
+.rc-label{font-size:12.5px;font-weight:700;color:var(--main);margin-bottom:12px;letter-spacing:.02em}
+.rc-block.warn .rc-label{color:var(--warn)}
+.tiny{font-size:12.5px;color:var(--ink2);line-height:1.65;max-width:72ch}
+.tiers{display:grid;gap:10px;margin-bottom:10px}
+.tier{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.6}
+.tier b{display:inline-block;min-width:52px;font-size:15px;color:var(--main);font-variant-numeric:tabular-nums}
+.li-law{font-size:12px;color:var(--law);margin-top:3px;line-height:1.6}
+
+.calc{padding:18px;border-bottom:1px solid var(--line);background:#f7fafb}
+.fields{display:grid;gap:10px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.twocol{min-width:0}
+.calc .fld{margin-bottom:16px}
+.calc .fld-h{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px;display:block;line-height:1.5}
+.calc .fld-h .hint{font-weight:400;color:var(--ink2);font-size:12px}
+.calc input,.calc select{display:block;width:100%;min-height:46px;margin:0;padding:11px 12px;border:1px solid #c5d3d8;border-radius:8px;font:400 16px/1.4 var(--sans);color:var(--ink);background:#fff;caret-color:var(--main)}
+.calc input:focus,.calc select:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--main-soft)}
+.calc input::placeholder{color:#9eacb3}
+.calc .fld-note{font-size:12.5px;color:var(--ink2);line-height:1.65;background:#edf3f5;border-radius:7px;padding:9px 11px;margin-top:8px}
+.calc .fld-note b{color:var(--ink)}
+.calc .howto{margin-top:8px}
+.calc .howto summary{font-size:12.5px;color:var(--main);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;padding:3px 0;min-height:32px}
+.calc .howto summary::-webkit-details-marker{display:none}
+.calc .howto summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--main);border-bottom:1.5px solid var(--main);transform:rotate(-45deg);transition:transform .2s}
+.calc .howto[open] summary::before{transform:rotate(45deg)}
+.calc .howto-body{margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.calc .how-body-ol{margin:0;padding:0;list-style:none;counter-reset:hw}
+.calc .how-body-ol li{position:relative;padding:6px 0 6px 30px;border-top:1px dashed var(--line)}
+.calc .how-body-ol li:first-child{border-top:0}
+.calc .how-body-ol li::before{counter-increment:hw;content:counter(hw);position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--main-soft);color:var(--main);font-size:12px;font-weight:700;text-align:center;line-height:20px}
+.calc .how-warn{margin-top:9px;background:var(--warn-soft);border-radius:7px;padding:9px 11px;color:#8a4520;font-size:12.5px;line-height:1.65}
+.provnote{font-size:12.5px;color:var(--ink2);line-height:1.7;background:#f4f7f9;border-radius:7px;padding:10px 12px;margin:-2px 0 12px}
+.provnote b{color:var(--ink)}
+
+.est{font-size:14px;color:var(--ink2);padding:8px 0 4px}
+.est.on{color:var(--ink)}
+.est .mrow{border-top:1px dashed var(--line);padding:11px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.est .mrow:first-of-type{border-top:0}
+.est .mlbl{font-size:13.5px;color:var(--ink2);line-height:1.6;flex:1 1 auto;min-width:0}
+.est .mval{font-size:17px;font-weight:700;color:var(--main);white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.est .mval.warn2{color:var(--warn)}
+.est .mnote{font-size:12px;color:var(--ink2);margin-top:3px;display:block}
+.est-head{background:var(--ink);color:#fff;font-size:15px;font-weight:700;line-height:1.5;padding:12px 14px;border-radius:0;margin:2px 0 6px}
+.est-head .hint{display:block;font-size:12px;font-weight:400;opacity:.94;margin-top:3px}
+.est .est-head + .mrow{border-top:0}
+.est .tier-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--main);color:#fff;font-size:12px;font-weight:700;margin-right:7px;vertical-align:middle;flex:0 0 auto}
+.est .tier-no.w{background:var(--warn)}
+.est .tname{font-size:15px;font-weight:800;color:var(--main);letter-spacing:.2px}
+.est .tname.w{color:var(--warn)}
+.est .mnote.wnote{margin-left:27px}
+.est .mnote.cond{display:block;margin-top:3px}
+
+.chk{margin:0;padding-left:20px;font-size:14px;line-height:1.75}
+.chk li{margin-bottom:7px}
+.res-drawer{border-bottom:1px solid var(--line)}
+.res-drawer summary{padding:14px 18px;font-size:14px;font-weight:700;color:var(--gold);cursor:pointer;list-style:none;min-height:50px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.res-drawer summary::-webkit-details-marker{display:none}
+.res-drawer summary::after{content:"+";color:var(--gold);font:400 19px/1 var(--mono)}
+.res-drawer[open] summary::after{content:"−"}
+.drawer-body{padding:0 18px 18px}
+.evi-block{margin-top:0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:0;padding:14px}
+.evi-block .evi-h{font-size:14.5px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:8px}
+.evi-block .evi-h::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:2px;flex:0 0 auto}
+.evi-block .evi-tip{font-size:12.5px;color:#7a5c1f;line-height:1.65;margin:6px 0 9px}
+.evi{list-style:none;margin:0;padding:0}
+.evi li{position:relative;padding:8px 0 8px 22px;border-top:1px dashed #e6c87a;font-size:13.5px;line-height:1.55}
+.evi li:first-child{border-top:0}
+.evi li::before{content:"";position:absolute;left:0;top:10px;width:13px;height:13px;border:1.5px solid #c99400;border-radius:3px;background:#fff}
+.evi li b{color:#6b4a00}
+.evi li .evi-what{display:block;font-size:12px;color:#7a5c1f;margin-top:2px}
+.evi li .must{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:1px 5px;border-radius:0;margin-left:5px;vertical-align:1px}
+.evi.tight li{padding:6px 0 6px 22px}
+.grab{margin-top:12px;background:var(--paper);border:1px solid var(--ink);border-top:3px solid var(--warn);border-radius:0;padding:14px}
+.grab .gh{font-size:14px;font-weight:700;color:var(--warn);margin-bottom:8px}
+.grab .gi{font-size:13.5px;line-height:1.7;padding:9px 0;border-top:1px dashed var(--line)}
+.grab .gi:first-of-type{border-top:0}
+.grab .gi .gl{display:block;font-size:12px;color:var(--law);margin-top:3px;line-height:1.6}
+.rc-foot{padding:16px 18px;font-size:12.5px;color:var(--ink2);line-height:1.8;max-width:72ch}
+
+.resources{margin-top:18px;background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--ink);border-radius:0;padding:22px}
+.resources-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.resources-head h2{font-family:var(--serif);font-size:21px;margin:0;letter-spacing:-.01em}
+.resources-head button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2);font:600 12.5px/1.4 var(--sans);cursor:pointer}
+.srcbar{font-size:12px;color:var(--ink2);margin:0 0 10px;line-height:1.7}
+details.faq,details.lawbook{background:var(--paper);border:1px solid var(--ink);border-radius:0;margin:0 0 10px;overflow:hidden}
+details.faq summary,details.lawbook summary{padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:50px;align-items:center}
+details.faq summary::-webkit-details-marker,details.lawbook summary::-webkit-details-marker{display:none}
+details.faq summary::after,details.lawbook summary::after{content:"+";color:var(--main);font:400 20px/1 var(--mono)}
+details.faq[open] summary::after,details.lawbook[open] summary::after{content:"−"}
+.faq-body{padding:0 16px 16px;font-size:14px;color:var(--ink2);line-height:1.8;max-width:72ch}
+.faq-body b{color:var(--ink);font-weight:700}
+.say{display:grid;gap:10px}
+.say .item{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.say .they{background:#f6f8f9;padding:11px 13px;font-size:14px;color:var(--ink2)}
+.say .me{background:var(--main-soft);padding:11px 13px;font-size:14px;color:var(--ink)}
+.say .they b,.say .me b{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;margin-right:6px}
+.say .they b{background:#e7eaed;color:var(--ink2)}
+.say .me b{background:var(--main);color:#fff}
+.say .lawline{font-size:12px;color:var(--law);background:var(--law-soft);padding:8px 13px;line-height:1.6}
+.dontlist{font-size:14px;color:var(--ink);line-height:1.75;padding-left:0;list-style:none;margin:0}
+.dontlist li{padding:9px 0 9px 26px;position:relative;border-top:1px solid var(--line)}
+.dontlist li:first-child{border-top:0}
+.dontlist li::before{content:"";position:absolute;left:6px;top:15px;width:10px;height:10px;background:linear-gradient(var(--warn),var(--warn)) center/100% 1.5px no-repeat,linear-gradient(var(--warn),var(--warn)) center/1.5px 100% no-repeat;transform:rotate(45deg)}
+.corrupt{font-size:14px;line-height:1.75;margin:0;padding-left:0;list-style:none;column-gap:28px}
+.corrupt li{padding:12px 0;border-top:1px solid var(--line);break-inside:avoid}
+.corrupt li:first-child{border-top:0}
+.corrupt .ct{font-weight:700}
+.corrupt .cl{font-size:12px;color:var(--law);margin-top:3px}
+.corrupt .cd{font-size:12.5px;color:var(--warn);margin-top:4px}
+.lawtext{padding:0 16px 15px;font-size:13.5px;color:var(--ink2);line-height:1.85;max-width:72ch}
+.lawtext p{margin:0 0 11px}
+.lawtext b{color:var(--ink)}
+.lawlink{color:var(--law);text-decoration:underline;text-decoration-color:rgba(102,80,139,.4);text-underline-offset:3px}
+.lawlink:hover{text-decoration-color:var(--law)}
+.lawlink:active{background:var(--law-soft)}
+.lawhi{background:#fff2c8;border-radius:4px;transition:background .25s}
+.foot{max-width:72ch;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2);line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(90vw,440px);background:var(--ink);color:#fff;text-align:center;padding:11px 16px;border-radius:0;font-size:14px;z-index:30;border:1px solid var(--ink)}
+
+@media (min-width:720px){
+  #step1 .opts,#step2 .qblock .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #step1 .opts .opt:last-child{grid-column:1/-1}
+  .corrupt{columns:2}
+  #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #cards .tag{grid-column:1/-1}
+  #cards details.faq{margin:0}
+  #lawbook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  #lawbook .tag,#lawbook .srcbar{grid-column:1/-1}
+  #lawbook details.lawbook{margin:0}
+}
+@media (min-width:900px){
+  .result-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-card .span-all{grid-column:1/-1}
+  .result-card .res-drawer{grid-column:2}
+  .result-card .col-a{grid-column:1;border-right:1px solid var(--line)}
+  .result-card .col-b{grid-column:2}
+}
+@media (min-width:1024px){
+  .app{grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 48px 88px;align-items:start}
+  .rail{position:sticky;top:36px}
+  .brand h1{font-size:28px}
+  .progress ol{display:grid;gap:8px}
+  .progress li{width:100%}
+  .rail-nav{display:grid}
+  .view{padding:32px}
+}
+@media (min-width:1320px){
+  .app{grid-template-columns:300px minmax(0,1fr);gap:68px}
+  .main{max-width:980px}
+}
+@media (max-width:380px){
+  .app{padding:14px 10px 40px}
+  .view{padding:18px}
+  .progress li{font-size:12px;padding:8px}
+  .opt{padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Dossier finish: square corners everywhere, ink rules instead of elevation. */
+.opt,.btn,.deck,.result-card,.resources,details.faq,details.lawbook,.evi-block,.grab,.est-head,.law-tag,.toast,.rail-nav button,.resource-toggle,.progress li{border-radius:0}
+::selection{background:#e9c7bd;color:#1b2125}
+.lawlink{word-break:break-word}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="app">
+  <aside class="rail" aria-label="页面导览">
+    <div class="brand">
+      <h1>离职权益自查</h1>
+      <p class="sub">3 步看清：现在是哪种情况 · 能不能争取补偿 · 大概能拿多少。每条结论都附法律条文，不填资料、不留记录。</p>
+    </div>
+    <div class="progress" aria-label="当前进度">
+      <ol>
+        <li class="active" data-stage="1" aria-current="step"><span>01</span>选情况</li>
+        <li data-stage="2"><span>02</span>定性质</li>
+        <li data-stage="3"><span>03</span>看结果</li>
+      </ol>
+    </div>
+    <div class="rail-nav">
+      <button type="button" id="railRestart">重新开始</button>
+      <button type="button" id="railResources" aria-controls="resources" aria-expanded="false">参考资料</button>
+    </div>
+  </aside>
+  <main id="main" class="main">
+  <div class="deck">
+  <section class="view" id="step1" data-view="1">
+    <div class="tag">第 1 步 · 选一个</div>
+    <div class="q">现在是哪一种情况？</div>
+    <div class="opts">
+      <button class="opt" data-kind="company">公司让我走<small>裁员、优化、协商解除、明天不用来了</small></button>
+      <button class="opt" data-kind="self">我自己想走<small>准备提离职，或已经在纠结要不要提</small></button>
+      <button class="opt" data-kind="dispatch">我是派遣 / 外包<small>合同跟 A 公司签，天天在 B 公司干活</small></button>
+      <button class="opt" data-kind="pregnant">我在孕期 / 产期 / 哺乳期<small>怀孕、休产假、哺乳期间被辞退或逼走</small></button>
+      <button class="opt" data-kind="demote">被调岗降薪<small>换岗、降工资、边缘化，逼我自己走</small></button>
+    </div>
+  </section>
+
+  <section class="view" id="step2" data-view="2" hidden>
+    <div class="tag" id="step2Tag">第 2 步 · 再点一下</div>
+
+    <div class="qblock hidden" id="blkCompany">
+      <div class="q">现在到哪一步了？</div>
+      <div class="opts">
+        <button class="opt" data-v="sign">已经在让我签「自愿离职 / 协商解除协议」<small>先别急着签</small></button>
+        <button class="opt" data-v="paper">给了书面解除通知<small>写明了解除理由和日期</small></button>
+        <button class="opt" data-v="oral">只是口头通知 / 群里说了一句<small>没有书面东西</small></button>
+        <button class="opt" data-v="wind">还没正式通知，只是吹风<small>也没让我签任何东西</small></button>
+        <button class="opt" data-v="standby">不辞退，把我调去很远的地方待岗<small>没说解除，让我去外地 / 空岗耗着</small></button>
+      </div>
+    </div>
+
+    <div class="qblock hidden" id="blkSelf">
+      <div class="q">你是因为什么想走？</div>
+      <div class="opts">
+        <button class="opt" data-v="owe">公司欠薪 / 没及时足额发工资<small>这种情况可能能要补偿</small></button>
+        <button class="opt" data-v="nosocial">公司没依法缴社保<small>这种情况可能能要补偿</small></button>
+        <button class="opt" data-v="standby">被调去很远的地方待岗 / 变相逼我走<small>不想自己吃哑巴亏辞职</small></button>
+        <button class="opt" data-v="other">其他原因<small>个人发展、换个环境等</small></button>
+      </div>
+    </div>
+
+    <div class="qblock hidden" id="blkDispatch">
+      <div class="q">现在是哪一步？</div>
+      <div class="opts">
+        <button class="opt" data-v="back">被干活的那家公司退回了<small>派遣公司还没说什么</small></button>
+        <button class="opt" data-v="fire">派遣公司说要解除合同<small>跟你签合同的那家</small></button>
+        <button class="opt" data-v="standby">不解除，让你去很远的地方待岗 / 不给安排活<small>耗着你，逼你自己走</small></button>
+        <button class="opt" data-v="unsure">说不清，两边都没给书面东西<small>先把情况弄清楚</small></button>
+      </div>
+    </div>
+
+    <div class="qblock hidden" id="blkPregnant">
+      <div class="q">公司现在对你怎么样？</div>
+      <div class="opts">
+        <button class="opt" data-v="fire">直接辞退我 / 合同到期不续了<small>不管用什么理由，三期一般不能解除</small></button>
+        <button class="opt" data-v="demote">给我调岗降薪、边缘化<small>不辞，但逼我自己走</small></button>
+        <button class="opt" data-v="standby">不安排活 / 让我待岗 / 收走电脑<small>耗着我，逼我走</small></button>
+        <button class="opt" data-v="sign">让我签「协商解除 / 自愿离职」<small>先别急着签</small></button>
+      </div>
+    </div>
+
+    <div class="qblock hidden" id="blkDemote">
+      <div class="q">现在到哪一步了？</div>
+      <div class="opts">
+        <button class="opt" data-v="cut">已经降薪了<small>工资到账变少，或通知要降</small></button>
+        <button class="opt" data-v="post">只通知调岗，工资还没变<small>一纸调岗通知，没跟我商量</small></button>
+        <button class="opt" data-v="push">调去很远 / 边缘化，逼我主动辞<small>不书面解除，就等我自己走</small></button>
+        <button class="opt" data-v="score">说我不胜任，所以要调岗降薪<small>拿考核说事</small></button>
+      </div>
+    </div>
+
+    <div class="view-actions">
+      <button class="btn ghost" type="button" id="btnPrev2">上一步</button>
+      <button class="btn" type="button" id="btnGo" disabled>看我的自查卡</button>
+    </div>
+  </section>
+
+  <section class="view" id="result" data-view="3" hidden>
+    <div class="result-card" id="resultCard">
+      <div class="rc-head span-all">
+        <div class="rc-kicker">第 3 步 · 你的自查结果</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="rc-note" id="rcNote"></div>
+        <div id="rcLaw"></div>
+      </div>
+      <div class="rc-block col-a" id="tierBlock">
+        <div class="rc-label">三档补偿 · 说人话版</div>
+        <div class="tiers">
+          <div class="tier"><b>N</b><span>合法解除，或公司提出、双方协商一致解除。按工作年限算补偿金。</span></div>
+          <div class="tier"><b>N+1</b><span>只有第 40 条的三种情况、且公司没提前 30 天书面通知，才多 1 个月（叫代通知金）。这三种是：<br>① 生病或非因工负伤，医疗期满后原工作干不了、公司另安排的工作也干不了；<br>② 不胜任工作，培训或者调岗后仍不胜任；<br>③ 签合同时的客观情况发生重大变化，合同没法履行、协商变更没谈成。</span></div>
+          <div class="tier"><b>2N</b><span>公司违法解除，赔双倍。你也可以不要钱、要求继续上班。</span></div>
+        </div>
+        <p class="tiny">N 的折算：每满 1 年算 1 个月；6 个月以上不满 1 年按 1 年；不满 6 个月算半个月。月工资按解除前 12 个月平均工资，含奖金津贴。月薪超过当地上年度职工月平均工资 3 倍的，按 3 倍封顶、年限最多 12 年。</p>
+        <span class="law-tag">依据：《劳动合同法》第 47 条</span>
+      </div>
+      <div class="calc col-a" id="calcBlock">
+        <div class="rc-label">算一下大概多少（可不填）</div>
+
+        <div class="fld">
+          <label class="fld-h" for="prov">你在哪个省 / 直辖市？ <span class="hint">用来核对待岗工资底线，可不选</span></label>
+          <select id="prov">
+            <option value="">不选 · 按全国通用规则看</option>
+            <option value="2540">北京</option>
+            <option value="2510">天津</option>
+            <option value="2380">河北</option>
+            <option value="2350">山西</option>
+            <option value="2380">内蒙古</option>
+            <option value="2230">辽宁</option>
+            <option value="2230">吉林</option>
+            <option value="2270">黑龙江</option>
+            <option value="2740">上海</option>
+            <option value="2660">江苏</option>
+            <option value="2660">浙江</option>
+            <option value="2320">安徽</option>
+            <option value="2265">福建</option>
+            <option value="2240">江西</option>
+            <option value="2400">山东</option>
+            <option value="2350">河南</option>
+            <option value="2400">湖北</option>
+            <option value="2200">湖南</option>
+            <option value="2680">广东（广州等地）</option>
+            <option value="2700">广东 · 深圳</option>
+            <option value="2200">广西</option>
+            <option value="2250">海南</option>
+            <option value="2330">重庆</option>
+            <option value="2330">四川</option>
+            <option value="2130">贵州</option>
+            <option value="2270">云南</option>
+            <option value="2360">西藏</option>
+            <option value="2376">陕西</option>
+            <option value="2200">甘肃</option>
+            <option value="2080">青海</option>
+            <option value="2235">宁夏</option>
+            <option value="2270">新疆</option>
+          </select>
+        </div>
+        <div class="provnote" id="provNote" style="display:none"></div>
+
+        <div class="fld">
+          <label class="fld-h" for="years">工作年限 <span class="hint">从合同起始日算到解除日</span></label>
+          <div class="two">
+            <div class="twocol">
+              <label class="fld-h" for="years" style="margin-bottom:5px">满几年</label>
+              <input id="years" type="number" inputmode="numeric" min="0" placeholder="例 3">
+            </div>
+            <div class="twocol">
+              <label class="fld-h" for="months" style="margin-bottom:5px">零几个月</label>
+              <input id="months" type="number" inputmode="numeric" min="0" max="11" placeholder="例 5">
+            </div>
+          </div>
+          <div class="fld-note">从<b>合同起始日（入职日）</b>算到解除日，精确到月；合同换过几家的，先确认是不是同一单位连续工作。</div>
+        </div>
+
+        <div class="fld">
+          <label class="fld-h" for="salary">月均工资 <span class="hint">税前、含奖金，解除前 12 个月平均</span></label>
+          <input id="salary" type="number" inputmode="numeric" min="0" placeholder="例 12000">
+        </div>
+
+        <div class="fld">
+          <label class="fld-h" for="avgwage">当地上年度月平均工资 <span class="hint">月薪超过它 3 倍才需要填，不确定就留空</span></label>
+          <input id="avgwage" type="number" inputmode="numeric" min="0" placeholder="例 11000">
+          <details class="howto">
+            <summary>这个数怎么查？点开看三种办法</summary>
+            <div class="howto-body">
+              <ol class="how-body-ol">
+                <li>打 <b>12333</b>，问「上年度全口径城镇单位就业人员月平均工资」</li>
+                <li>看你社保缴费基数的<b>上限</b>，<b>上限 ÷ 3 就是</b></li>
+                <li>搜「XX市 2025 年度 全口径城镇单位就业人员平均工资」</li>
+              </ol>
+              <div class="how-warn">各地不一样、每年 6–7 月才更新，所以这个数没写死在页面里——<b>宁可不填按普通算，也别填错。</b></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="est" id="est">填完自动显示折算月数和三档金额</div>
+        <div class="tiny" id="capNote">月薪超过当地上年度职工月平均工资 3 倍的，会按 3 倍封顶、年限最多 12 年（《劳动合同法》第 47 条第 2 款）。</div>
+      </div>
+      <div class="rc-block col-a" id="standbyBlock" style="display:none">
+        <div class="rc-label">待岗 / 异地调岗，这几条盯着</div>
+        <ul class="chk" style="padding-left:18px">
+          <li>变更工作地点、岗位，要双方协商一致、书面确认（《劳动合同法》第 35 条）。单方一纸通知就调你去外地，你可以不同意。</li>
+          <li>公司不给你提供原岗位劳动条件、借此逼你走，你可以解除并要经济补偿（第 38 条第 1 项、第 46 条第 1 项）。</li>
+          <li>停工停产待岗：一个工资支付周期内按合同标准发；超过后提供正常劳动的不低于当地最低工资<span id="sbMin"></span>（《工资支付暂行规定》第 12 条）。</li>
+          <li>派遣 / 外包：没有工作期间，派遣公司要按当地最低工资按月付报酬<span id="sbMin2"></span>（《劳动合同法》第 58 条第 2 款）。</li>
+        </ul>
+        <span class="law-tag">依据：劳动合同法第 35、38、46、58 条；工资支付暂行规定第 12 条</span>
+      </div>
+      <div class="rc-block col-b">
+        <div class="rc-label" id="wantLabel">你该要的 6 样 · 逐条对着要</div>
+        <ul class="chk" id="wantList"></ul>
+      </div>
+      <div class="rc-block warn col-b">
+        <div class="rc-label" id="dontLabel">现在别做的 3 件事</div>
+        <ol class="chk" id="dontList"></ol>
+      </div>
+      <details class="res-drawer">
+        <summary>证据与取证 · 展开细看</summary>
+        <div class="drawer-body">
+      <div class="rc-block">
+        <div class="evi-block">
+          <div class="evi-h">现在就存好这些证据（越早越好，别等撕破脸）</div>
+          <div class="evi-tip">标「必存」的是最关键、也最容易灭失的。手机截图 + 云端备份各留一份；从现在起别删、别退群、别停打卡。</div>
+          <ul class="evi">
+            <li><b>劳动合同</b><span class="must">必存</span><span class="evi-what">证明劳动关系、入职日期、岗位、工资约定。合同丢了自己那份，找 HR 要复印件或去人社查备案。</span></li>
+            <li><b>近 12 个月工资流水</b><span class="must">必存</span><span class="evi-what">银行 App 导出或打印盖章，证明月均工资——这是算补偿的基数；也能看出社保公积金按多少基数缴。依据：《劳动争议调解仲裁法》第 6 条（单位掌握的工资记录由单位提供）。</span></li>
+            <li><b>考勤记录</b><span class="must">必存</span><span class="evi-what">打卡截图、排班表、加班审批，证明出勤、加班、未休年假。自己能导的先导，别等账号被停用。</span></li>
+            <li><b>聊天记录 / 工作群</b><span class="must">必存</span><span class="evi-what">微信、钉钉、企业微信里关于辞退、调岗、待岗、承诺金额的对话。录屏留存，别退群、别删记录——群还在，记录才在。</span></li>
+            <li><b>书面解除通知</b><span class="must">必存</span><span class="evi-what">写明理由和日期的纸质或邮件通知。口头不算数，主动要求书面——理由和程序决定是 N、N+1 还是 2N。依据：《劳动合同法》第 50 条。</span></li>
+            <li><b>社保 / 公积金缴费记录</b><span class="evi-what">当地社保 App、支付宝或公积金中心可查，核对是否足额、基数对不对。可向稽核投诉要求补缴。依据：《社会保险法》第 63 条。</span></li>
+            <li><b>工牌、工作证、名片、工作邮件</b><span class="evi-what">辅助证明你在哪家公司上班、岗位是什么，派遣外包尤其要留。</span></li>
+            <li><b>绩效考核 / 培训 / 调岗记录</b><span class="evi-what">公司若说你「不胜任」，这些是用来对质的关键——公司拿不出，就可能是违法解除。见下方话术。</span></li>
+            <li><b>被停工作条件的照片 / 视频</b><span class="must">必存</span><span class="evi-what">收走电脑、禁打卡、禁用账号、不让带手机——用自己手机拍照录像（带日期），并发邮件/微信给 HR 确认。这类行为本身能证明公司逼你走。详见「取证困难」一栏。</span></li>
+            <li><b>怀孕 / 产假 / 哺乳的证明</b><span class="evi-what">孕期诊断证明、产假审批、生育津贴记录。三期被辞退时，这是证明「公司明知你处于三期还解除」的关键。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-block">
+        <div class="rc-label">取证困难 · 收不到证据怎么办</div>
+        <div class="grab">
+          <div class="gh">先记住一句：证据在公司手里，就该公司拿出来</div>
+          <div class="gi"><b>公司控制的东西，法律让它举证。</b>工资记录、考勤、排班、考核、监控、电脑里的文件——这些都在公司手里，属于「用人单位掌握管理的证据」，公司应当提供；不提供，承担不利后果。你说「工资是 1 万 2」，公司说工资记录它不给，仲裁庭可以采信你的说法。<span class="gl">依据：《劳动争议调解仲裁法》第 6 条；《劳动人事争议仲裁办案规则》第 13 条；《最高人民法院关于民事诉讼证据的若干规定》第 95 条</span></div>
+          <div class="gi"><b>不让带手机、收走电脑，本身就能当证据。</b>公司把电脑收走、不让带手机、禁用账号、禁止打卡——这些行为建议立刻用<b>自己的手机</b>拍照录像留痕（带时间水印、和当天日期同框），再发一封邮件 / 微信给 HR 或领导，把「何时被停了工作条件」白纸黑字确认下来。这些是证明公司剥夺劳动条件、逼你走的关键。<span class="gl">依据：《劳动合同法》第 38 条第 1 项；北京二中院、淄博中院同类判例（收走电脑、禁打卡被认定违法解除）</span></div>
+          <div class="gi"><b>自己导不出来的，申请仲裁委去调。</b>因客观原因自己拿不到的证据（社保记录、考勤系统后台、公司系统里的文件、第三方支付记录），可以在仲裁时书面申请仲裁委员会调查收集，仲裁委有权调取，有关单位应配合。<span class="gl">依据：《劳动人事争议仲裁办案规则》第 16、17 条</span></div>
+          <div class="gi"><b>录音、微信、截图都能用，但要留原始载体。</b>在自己工位、公共办公区拍的照、和领导/HR 的对话录音（不侵犯隐私、不胁迫），一般可以作为证据；微信 / 钉钉记录要留着原始手机，只交截图、一旦对方否认，证明力会打折。电脑里的文件导不出来，就先从自己手机能及的地方留痕。<span class="gl">依据：《最高人民法院关于民事诉讼证据的若干规定》第 14、15 条；《劳动人事争议仲裁办案规则》第 18 条</span></div>
+          <div class="gi"><b>公司说「你不胜任」「你旷工」，公司举证。</b>因开除、除名、辞退、解除合同、减少报酬、算工作年限发生的争议，由公司负举证责任。公司拿不出考核标准、考核结果、培训调岗记录，光凭一句话不算数。<span class="gl">依据：《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第 44 条</span></div>
+        </div>
+      </div>
+        </div>
+      </details>
+      <div class="rc-foot span-all">
+        <div>仲裁时效 1 年，从你知道或应当知道权利被侵害之日起算；欠薪在劳动关系存续期间不受 1 年限制，但离职后要在 1 年内提出（《劳动争议调解仲裁法》第 27 条）。</div>
+        <div>核对口径：12333（人社） / 12348（法律援助） / 当地劳动人事争议仲裁委。</div>
+        <div>本页仅供自查，不构成法律意见；你填的数字只在本地计算，不会上传。</div>
+      </div>
+    </div>
+    <div class="view-actions">
+      <button class="btn" type="button" id="btnCopy">复制文字版，发给需要的朋友</button>
+      <button class="btn ghost" type="button" id="btnImg">保存成图片（发群 / 朋友圈）</button>
+      <button class="btn ghost" type="button" id="btnBack">重新选一次</button>
+    </div>
+    <button class="resource-toggle" type="button" id="btnResources" aria-controls="resources" aria-expanded="false">展开参考资料：话术 / 违法自查 / 常见卡片 / 法律原文</button>
+  </section>
+  </div>
+
+  <section id="resources" class="hidden" aria-label="参考资料">
+    <div class="resources-head">
+      <h2>参考资料</h2>
+      <button type="button" id="btnResourcesClose">收起资料</button>
+    </div>
+  <!-- 协商阶段 -->
+  <section id="talk">
+    <div class="tag section-mark">协商阶段 · 怎么谈</div>
+
+    <details class="faq" open>
+      <summary>这几句话千万别说、这几件事千万别做</summary>
+      <div class="faq-body">
+        <ul class="dontlist">
+          <li><b>别说"我自愿离职""我自己想走"</b>。一旦算你主动辞职，就可能拿不到补偿。经济补偿只覆盖公司提出协商、第 40、41 条解除、以及第 38 条被迫解除等情形（《劳动合同法》第 46 条）。</li>
+          <li><b>别在"离职原因"栏写"个人原因"</b>。同上，还可能影响失业保险金——领失业金要求"非因本人意愿中断就业"（《社会保险法》第 45 条）。</li>
+          <li><b>别急着签"自愿放弃一切权利""双方再无争议"的协议</b>。签了再主张很难。</li>
+          <li><b>别交辞职信、别口头答应、别当场表态</b>。要谈就要求书面，金额、日期没写清的一律不签。</li>
+          <li><b>别删聊天记录、别退群、别停止打卡考勤</b>。这些是你后面举证的关键（《劳动争议调解仲裁法》第 6 条：单位掌握的证据由单位提供，不提供承担不利后果）。</li>
+          <li><b>别拖过时效</b>。仲裁时效 1 年，从知道或应当知道权利被侵害之日起算（第 27 条）。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq" open>
+      <summary>对方这么说，你这样回（话术模板）</summary>
+      <div class="faq-body">
+        <div class="say">
+          <div class="item">
+            <div class="they"><b>对方</b>你自己写个辞职申请吧，大家都好聚好散。</div>
+            <div class="me"><b>你</b>我理解公司想协商。但我是被公司通知解除的，如果我写辞职申请，性质就变成我个人主动辞职了。按《劳动合同法》第 46 条，公司提出并协商一致解除的，应当支付经济补偿。我们按协商解除来谈吧。</div>
+            <div class="lawline">依据：《劳动合同法》第 36 条（协商一致解除）、第 46 条第 2 项（公司提出协商解除应付补偿）</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>N+1 是上限了，多一分没有。</div>
+            <div class="me"><b>你</b>N 是《劳动合同法》第 47 条的标准。N+1 只在第 40 条那三种情况、且公司没提前 30 天书面通知时才多一个月代通知金——这三种是：医疗期满后原工作和另安排的工作都干不了、不胜任且培训调岗后仍不胜任、客观情况重大变化协商变更没谈成。如果公司拿不出第 39、40 条的合法理由，那就属于违法解除，按第 87 条是 2N。</div>
+            <div class="lawline">依据：《劳动合同法》第 40 条（代通知金）、第 47 条（N 的标准）、第 87 条（违法解除 2N）</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>你不胜任工作，所以我们依法解除。</div>
+            <div class="me"><b>你</b>说我不胜任可以，请拿出证据。按法律，公司要证明四件事：① 有明确、公示过的岗位要求或考核标准；② 有客观考核结果证明我不胜任；③ 对我做过培训或调岗（这是法定必经程序）；④ 培训或调岗后我仍不胜任的考核记录。这些证据都在公司手里，依法由公司举证，拿不出来就是违法解除，我按第 87 条主张 2N。光一句「你不胜任」我不认。</div>
+            <div class="lawline">依据：《劳动合同法》第 40 条第 2 项（不胜任须培训/调岗后仍不胜任才能解除）；《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第 44 条（公司作出的解除决定，由公司负举证责任）；《劳动争议调解仲裁法》第 6 条（单位掌握的证据由单位提供，不提供承担不利后果）</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>你不同意就按旷工 / 严重违纪处理。</div>
+            <div class="me"><b>你</b>我正常出勤、没有旷工。如果公司以莫须有的理由解除，属于违法解除，我可以按第 48 条要求继续履行合同，或者按第 87 条主张 2N 赔偿金。</div>
+            <div class="lawline">依据：《劳动合同法》第 39 条（合法解除须有法定情形）、第 48 条（违法解除可要求继续履行）、第 87 条</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>先签了这个协议，明天不用来，钱下个月打给你。</div>
+            <div class="me"><b>你</b>协议里写清楚补偿金额、支付日期、社保缴到哪个月、年假怎么算了吗？没写清的我不能签。按第 50 条，解除时公司要出具证明、办社保转移，经济补偿在办结工作交接时支付。</div>
+            <div class="lawline">依据：《劳动合同法》第 50 条（出具证明、社保转移、交接时支付补偿）</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>给你调去外地分公司，不去就算自动离职。</div>
+            <div class="me"><b>你</b>变更工作地点属于变更劳动合同，按第 35 条要双方协商一致、书面变更，我不同意单方变更。如果公司因此不给我提供原岗位的劳动条件，按第 38 条第 1 项我可以解除并要求经济补偿。</div>
+            <div class="lawline">依据：《劳动合同法》第 35 条（变更须协商一致）、第 38 条第 1 项（未提供劳动条件可解除）、第 46 条第 1 项</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>先待岗吧，工资按最低标准发。</div>
+            <div class="me"><b>你</b>停工停产待岗也要按规定发工资：一个工资支付周期内按合同标准发，超过的、提供正常劳动的不低于当地最低工资（《工资支付暂行规定》第 12 条）。派遣无工作期间，派遣公司要按当地最低工资按月支付（第 58 条）。</div>
+            <div class="lawline">依据：《工资支付暂行规定》第 12 条；《劳动合同法》第 58 条第 2 款</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>社保我们按最低基数交，行业都这样。</div>
+            <div class="me"><b>你</b>按《社会保险法》第 60 条要按时足额缴纳，基数应是本人工资。按最低基数缴属于未足额缴纳，我可以向社保征收机构反映，由它责令补足（第 63 条）。</div>
+            <div class="lawline">依据：《社会保险法》第 60 条（按时足额缴纳）、第 63 条（责令限期缴纳或补足）</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>你怀孕了，公司业务调整，合同就不续了 / 把你辞退了。</div>
+            <div class="me"><b>你</b>我在孕期 / 产期 / 哺乳期，法律明确不能以怀孕、生育、哺乳为由辞退我，也不能用不胜任、经济性裁员、合同到期这些理由辞我；合同到期还要自动续延到产假结束。这属于违法解除，我按第 87 条主张 2N，或者要求继续上班。我这里有孕期诊断证明和公司知道我怀孕的记录。</div>
+            <div class="lawline">依据：《劳动合同法》第 42 条第 4 项、第 45 条、第 48 条、第 87 条；《妇女权益保障法》第 48 条；《女职工劳动保护特别规定》第 5 条</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>给你换个岗位、工资降一点，不同意就别来了。</div>
+            <div class="me"><b>你</b>岗位和工资是劳动合同的核心内容，变更要双方协商一致、书面确认，单方通知降薪调岗原则上不生效。我不同意这次变更，要求按原合同履行，少发的工资请补齐。如果公司强行降薪或因此辞退我，我会按未足额支付报酬主张被迫解除和经济补偿，或按违法解除主张 2N。我的异议已经书面留痕。</div>
+            <div class="lawline">依据：《劳动合同法》第 35 条、第 38 条第 1、2 项、第 46 条、第 87 条</div>
+          </div>
+          <div class="item">
+            <div class="they"><b>对方</b>电脑收走了、不让带手机，你拿不到证据，告也告不赢。</div>
+            <div class="me"><b>你</b>工资、考勤、考核、监控和电脑里的文件都在公司控制下，属于用人单位掌握的证据，依法应由公司提供，不提供要承担不利后果。收走电脑、禁打卡这件事我已经用自己手机拍照录像、并发邮件确认了。法院对控制证据拒不提交的一方，可以作不利推定。我自己拿不到的，还会申请仲裁委调查收集。</div>
+            <div class="lawline">依据：《劳动争议调解仲裁法》第 6 条；《劳动人事争议仲裁办案规则》第 13、16、17 条；《最高人民法院关于民事诉讼证据的若干规定》第 95 条</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 公司有没有违法 -->
+  <section id="illegal">
+    <div class="tag section-mark">顺手查一查 · 公司有没有违法</div>
+    <div class="card">
+      <p class="tiny" style="margin:0 0 12px">下面每条都对应一条法律义务。对得上号，就是你额外的谈判筹码，也可能是另外一笔钱。</p>
+      <ul class="corrupt">
+        <li>
+          <div class="ct">社保按最低基数缴，不是你实际工资</div>
+          <div class="cl">依据：《社会保险法》第 58、60、63 条</div>
+          <div class="cd">可向社保征收机构 / 12333 反映，要求责令限期补足；补缴走社保稽核，不是劳动仲裁。</div>
+        </li>
+        <li>
+          <div class="ct">公积金没缴，或比例低于 5%</div>
+          <div class="cl">依据：《住房公积金管理条例》第 15、16、18、20 条</div>
+          <div class="cd">缴存比例不得低于上年度月平均工资的 5%；可向当地住房公积金管理中心投诉要求补缴。</div>
+        </li>
+        <li>
+          <div class="ct">入职超过 1 个月还没签书面劳动合同</div>
+          <div class="cl">依据：《劳动合同法》第 10、82 条</div>
+          <div class="cd">超过 1 个月不满 1 年未签的，可主张每月二倍工资（第 82 条）。</div>
+        </li>
+        <li>
+          <div class="ct">平时加班、周末加班、节假日加班，没按规定给加班费</div>
+          <div class="cl">依据：《工资支付暂行规定》第 13 条；《劳动合同法》第 30、85 条</div>
+          <div class="cd">加班费标准：平时 150%、休息日 200%、法定节假日 300%；可要求补发，逾期不付的责令加付赔偿金（第 85 条）。</div>
+        </li>
+        <li>
+          <div class="ct">年假没安排，也没给 300% 折算</div>
+          <div class="cl">依据：《职工带薪年休假条例》第 3、5 条</div>
+          <div class="cd">应休未休的，按日工资 300% 支付；离职时按当年已工作时间折算（《企业职工带薪年休假实施办法》第 10、12 条）。</div>
+        </li>
+        <li>
+          <div class="ct">解除时没给书面证明，或没办社保转移</div>
+          <div class="cl">依据：《劳动合同法》第 50 条</div>
+          <div class="cd">解除时应出具证明、15 日内办档案和社保转移；不给的造成损失可索赔。</div>
+        </li>
+        <li>
+          <div class="ct">女职工在孕期、产期、哺乳期被辞退或降薪</div>
+          <div class="cl">依据：《妇女权益保障法》第 48、83 条；《女职工劳动保护特别规定》第 5 条；《劳动合同法》第 42 条第 4 项</div>
+          <div class="cd">不得因怀孕、生育、哺乳降低工资、辞退或单方解除合同；合同到期要续延至产假结束。违法解除可主张 2N；责令改正后拒不改正、情节严重的，人社部门可处 1 万至 5 万元罚款。</div>
+        </li>
+        <li>
+          <div class="ct">单方调岗降薪、不跟你商量</div>
+          <div class="cl">依据：《劳动合同法》第 35 条、第 38 条第 1、2 项、第 46 条</div>
+          <div class="cd">岗位、工资变更要协商一致、书面确认；单方降薪原则上不生效，少发的可要求补齐。按需提出被迫解除可主张经济补偿。</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cards">
+    <div class="tag section-mark">下面几张卡 · 慢慢看</div>
+    <details class="faq"><summary>① N、N+1、2N，说人话就是…</summary><div class="faq-body"><b>N</b> 是按工作年限算的补偿金，合法解除、或公司找你谈双方协商一致，都是 N。<b>N+1</b> 只在三种情况：患病医疗期满不能工作、不胜任工作经培训调岗仍不胜任、客观情况重大变化协商不成；且公司没提前 30 天书面通知，多的那 1 个月叫代通知金。<b>2N</b> 是违法解除的赔偿金，两倍；你也可以不要钱、要求继续上班。<br><span class="law-tag">依据：《劳动合同法》第 40、47、87 条</span></div></details>
+    <details class="faq"><summary>② 算钱用的工资，不是基本工资那点钱</summary><div class="faq-body">算补偿用的工资，是过去 <b>12 个月税前应得的月平均</b>——没扣社保个税之前、含奖金津贴补贴的那个数。不是基本工资，也不是到手工资。干不满 12 个月按实际月数平均；低于当地最低工资的按最低工资算。<br><span class="law-tag">依据：《劳动合同法》第 47 条第 3 款</span></div></details>
+    <details class="faq"><summary>③ 年假没休、加班没结、当月工资</summary><div class="faq-body">没休的年假按日工资的 <b>300%</b> 折算（已发正常工资的，实践中补 200% 差额）。没结的加班费、没调休、离职当月工资都单独列项，别混在"经济补偿"里被一口价打包。<br><span class="law-tag">依据：《职工带薪年休假条例》第 5 条；《工资支付暂行规定》第 13 条</span></div></details>
+    <details class="faq"><summary>④ 奖金绩效，人走了还能要吗</summary><div class="faq-body">看劳动合同和规章制度怎么约定，也看往年实际发放记录。约定"发放时须在职"不一定能完全挡住按在职时间比例的主张；公司拿不出明确规则、或规则明显不合理的，司法实践中也可能支持劳动者。别一听"公司规定"就默认归零。<br><span class="law-tag">依据：《劳动合同法》第 30 条；工资总额口径含奖金（国家统计局《关于工资总额组成的规定》第 4 条）</span></div></details>
+    <details class="faq"><summary>⑤ 派遣外包，先找对那家签合同的公司</summary><div class="faq-body">跟你签劳动合同的<b>派遣公司</b>才是法定用人单位（第 58 条），不是天天打卡的那家用工单位。用工单位"退回"不等于"解除劳动合同"（第 65 条第 2 款）；退回后没安排新岗位，派遣公司应按当地最低工资按月付报酬（第 58 条第 2 款）。只有派遣公司真正解除时才产生经济补偿，主体是派遣公司；用工单位违法退回造成损害的承担连带责任（第 92 条）。<br><span class="law-tag">依据：《劳动合同法》第 58、65、92 条</span></div></details>
+    <details class="faq"><summary>⑥ 被调去远方待岗、变相逼你走</summary><div class="faq-body">调岗、改工作地点要双方协商一致、书面变更（第 35 条）。单方一纸通知就让你去外地，你可以不同意；公司借此不给你提供原岗位劳动条件，你可以解除并要经济补偿（第 38 条第 1 项、第 46 条第 1 项）。待岗期间工资也有底线（《工资支付暂行规定》第 12 条）。<b>关键是别自己主动写辞职。</b><br><span class="law-tag">依据：《劳动合同法》第 35、38、46 条；《工资支付暂行规定》第 12 条</span></div></details>
+    <details class="faq"><summary>⑦ 公司说「你不胜任」，能信吗</summary><div class="faq-body">别急着认。法律上「不胜任解除」要满足一整串条件：有明确、公示过的考核标准 → 客观考核证明你不胜任 → <b>经过培训或调岗</b>（法定必经程序）→ 培训/调岗后仍不胜任。少任何一环都不合法。<b>而且这些证据依法由公司举证</b>——公司说你不胜任，就得它拿出证据，不是你自证清白。它拿不出，就是违法解除（2N）。你要做的：要求书面说明、保留自己的考核和培训记录、别主动承认「我不胜任」。<br><span class="law-tag">依据：《劳动合同法》第 40 条第 2 项；《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第 44 条；《劳动争议调解仲裁法》第 6 条</span></div></details>
+    <details class="faq"><summary>⑧ 孕期 / 产期 / 哺乳期被辞退，能要多少</summary><div class="faq-body">三期（孕期、产期、哺乳期）是法律重点保护的时期。公司<b>不能因为怀孕、生孩子、哺乳就辞退你、降你的工资、单方解除合同</b>；就算合同到期，也要自动续延到产假结束。公司拿第 40 条（医疗期满 / 不胜任 / 客观情况变化）或第 41 条（裁员）来辞你，都不合法——这几种情况法律明说不能用在三期女职工身上。<br>真被辞退了，属于<b>违法解除，可以主张 2N</b>（补偿标准的两倍）；你也可以不要钱、要求继续上班。合同到期不续的，同样违法。<b>注意</b>：三期不是「绝对不能辞退」——如果你严重违纪（第 39 条），公司仍可依法解除，这时要看它证据扎不扎实。<br><span class="law-tag">依据：《劳动合同法》第 42 条第 4 项、第 45 条、第 48 条、第 87 条；《妇女权益保障法》第 48 条；《女职工劳动保护特别规定》第 5 条</span></div></details>
+    <details class="faq"><summary>⑨ 调岗降薪，公司说了算吗</summary><div class="faq-body">岗位和工资是劳动合同的核心内容，<b>变更要双方协商一致、书面确认</b>。公司单方一纸通知给你换岗、降薪，你不同意，原则上不生效。<br>正确做法：<b>第一时间书面提出异议</b>（邮件 / 微信留痕），别默默照做、别闷头领降薪后的工资超过一段时间——拖久了可能被当成「默认同意」。公司强行降薪的，你可以按「未及时足额支付劳动报酬 / 未提供约定劳动条件」提出<b>被迫解除，要经济补偿（N）</b>；公司因此辞你的，属违法解除（2N）。公司说「你不胜任才调岗降薪」的，要它拿出考核制度、考核结果、培训调岗记录，拿不出就不合法。<br><span class="law-tag">依据：《劳动合同法》第 35 条、第 38 条第 1、2 项、第 40 条第 2 项、第 46 条；《妇女权益保障法》第 48 条</span></div></details>
+    <details class="faq"><summary>⑩ 不让带手机、电脑里的东西导不出来，怎么取证</summary><div class="faq-body">这是很多人卡住的地方，记住三点：<br><b>① 公司手里的证据，该公司出。</b>工资记录、考勤、考核、监控、电脑里的文件都在公司控制下，公司应当提供；不提供，承担不利后果——仲裁庭可以采信你的说法。<br><b>② 收走电脑、禁打卡本身就能当证据。</b>用自己的手机拍照录像（带日期水印），再发邮件/微信给 HR 确认「从哪天起不让我工作」，把剥夺劳动条件这件事固定下来。<br><b>③ 自己拿不到的，申请仲裁委去调。</b>书面申请仲裁委员会调查收集，有关单位应配合。录音、微信、截图都能用，但要留原始手机。<br><span class="law-tag">依据：《劳动争议调解仲裁法》第 6 条；《劳动人事争议仲裁办案规则》第 13、16、17、18 条；《最高人民法院关于民事诉讼证据的若干规定》第 14、15、95 条</span></div></details>
+  </section>
+
+  <section id="lawbook">
+    <div class="tag section-mark">法律原文 · 自己核对</div>
+    <div class="srcbar">下面每一段都可以点开看原文。想核全过程，点每块末尾的「在官网看全文」——都指向中国政府网（gov.cn）或人力资源和社会保障部（mohrss.gov.cn）。</div>
+    <details class="lawbook">
+      <summary>《中华人民共和国劳动合同法》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 10 条</b>　建立劳动关系，应当订立书面劳动合同。已建立劳动关系，未同时订立书面劳动合同的，应当自用工之日起一个月内订立书面劳动合同。</p>
+        <p><b>第 35 条</b>　用人单位与劳动者协商一致，可以变更劳动合同约定的内容。变更劳动合同，应当采用书面形式。变更后的劳动合同文本由用人单位和劳动者各执一份。</p>
+        <p><b>第 36 条</b>　用人单位与劳动者协商一致，可以解除劳动合同。</p>
+        <p><b>第 37 条</b>　劳动者提前三十日以书面形式通知用人单位，可以解除劳动合同。</p>
+        <p><b>第 38 条</b>　用人单位有下列情形之一的，劳动者可以解除劳动合同：（一）未按照劳动合同约定提供劳动保护或者劳动条件的；（二）未及时足额支付劳动报酬的；（三）未依法为劳动者缴纳社会保险费的；（四）用人单位的规章制度违反法律、法规的规定，损害劳动者权益的……</p>
+        <p><b>第 39 条</b>　劳动者有下列情形之一的，用人单位可以解除劳动合同：（一）在试用期间被证明不符合录用条件的；（二）严重违反用人单位的规章制度的；（三）严重失职，营私舞弊，给用人单位造成重大损害的……</p>
+        <p><b>第 40 条</b>　有下列情形之一的，用人单位提前三十日以书面形式通知劳动者本人或者额外支付劳动者一个月工资后，可以解除劳动合同：（一）劳动者患病或者非因工负伤，在规定的医疗期满后不能从事原工作，也不能从事由用人单位另行安排的工作的；（二）劳动者不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作的；（三）劳动合同订立时所依据的客观情况发生重大变化，致使劳动合同无法履行，经用人单位与劳动者协商，未能就变更劳动合同内容达成协议的。</p>
+        <p><b>第 41 条</b>　有下列情形之一，需要裁减人员二十人以上或者裁减不足二十人但占企业职工总数百分之十以上的，用人单位提前三十日向工会或者全体职工说明情况……可以裁减人员：（一）依照企业破产法规定进行重整的；（二）生产经营发生严重困难的；（三）企业转产、重大技术革新或者经营方式调整，经变更劳动合同后，仍需裁减人员的；（四）其他因劳动合同订立时所依据的客观经济情况发生重大变化，致使劳动合同无法履行的。</p>
+        <p><b>第 46 条</b>　有下列情形之一的，用人单位应当向劳动者支付经济补偿：（一）劳动者依照本法第三十八条规定解除劳动合同的；（二）用人单位依照本法第三十六条规定向劳动者提出解除劳动合同并与劳动者协商一致解除劳动合同的；（三）用人单位依照本法第四十条规定解除劳动合同的；（四）用人单位依照本法第四十一条第一款规定解除劳动合同的……</p>
+        <p><b>第 47 条</b>　经济补偿按劳动者在本单位工作的年限，每满一年支付一个月工资的标准向劳动者支付。六个月以上不满一年的，按一年计算；不满六个月的，向劳动者支付半个月工资的经济补偿。劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。本条所称月工资是指劳动者在劳动合同解除或者终止前十二个月的平均工资。</p>
+        <p><b>第 48 条</b>　用人单位违反本法规定解除或者终止劳动合同，劳动者要求继续履行劳动合同的，用人单位应当继续履行；劳动者不要求继续履行劳动合同或者劳动合同已经不能继续履行的，用人单位应当依照本法第八十七条规定支付赔偿金。</p>
+        <p><b>第 50 条</b>　用人单位应当在解除或者终止劳动合同时出具解除或者终止劳动合同的证明，并在十五日内为劳动者办理档案和社会保险关系转移手续……用人单位依照本法有关规定应当向劳动者支付经济补偿的，在办结工作交接时支付。</p>
+        <p><b>第 58 条</b>　劳务派遣单位是本法所称用人单位，应当履行用人单位对劳动者的义务……劳务派遣单位应当与被派遣劳动者订立二年以上的固定期限劳动合同，按月支付劳动报酬；被派遣劳动者在无工作期间，劳务派遣单位应当按照所在地人民政府规定的最低工资标准，向其按月支付报酬。</p>
+        <p><b>第 65 条</b>　被派遣劳动者可以依照本法第三十六条、第三十八条的规定与劳务派遣单位解除劳动合同。被派遣劳动者有本法第三十九条和第四十条第一项、第二项规定情形的，用工单位可以将劳动者退回劳务派遣单位，劳务派遣单位依照本法有关规定，可以与劳动者解除劳动合同。</p>
+        <p><b>第 82 条</b>　用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。</p>
+        <p><b>第 85 条</b>　用人单位有下列情形之一的，由劳动行政部门责令限期支付劳动报酬、加班费或者经济补偿……逾期不支付的，责令用人单位按应付金额百分之五十以上百分之一百以下的标准向劳动者加付赔偿金：（一）未按照劳动合同的约定或者国家规定及时足额支付劳动者劳动报酬的……（四）解除或者终止劳动合同，未依照本法规定向劳动者支付经济补偿的。</p>
+        <p><b>第 87 条</b>　用人单位违反本法规定解除或者终止劳动合同的，应当依照本法第四十七条规定的经济补偿标准的二倍向劳动者支付赔偿金。</p>
+        <p><b>第 92 条</b>　劳务派遣单位违反本法规定的……给被派遣劳动者造成损害的，劳务派遣单位与用工单位承担连带赔偿责任。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.gov.cn/gongbao/content/2007/content_711013.htm" target="_blank" rel="noopener">《中华人民共和国劳动合同法》在官网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《中华人民共和国社会保险法》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 58 条</b>　用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。</p>
+        <p><b>第 60 条</b>　用人单位应当自行申报、按时足额缴纳社会保险费，非因不可抗力等法定事由不得缓缴、减免。职工应当缴纳的社会保险费由用人单位代扣代缴，用人单位应当按月将缴纳社会保险费的明细情况告知本人。</p>
+        <p><b>第 63 条</b>　用人单位未按时足额缴纳社会保险费的，由社会保险费征收机构责令其限期缴纳或者补足。用人单位逾期仍未缴纳或者补足社会保险费的，社会保险费征收机构可以向银行和其他金融机构查询其存款账户……</p>
+        <p><b>第 45 条</b>　失业人员符合下列条件的，从失业保险基金中领取失业保险金：（一）失业前用人单位和本人已经缴纳失业保险费满一年的；（二）非因本人意愿中断就业的；（三）已经进行失业登记，并有求职要求的。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394629.html" target="_blank" rel="noopener">《中华人民共和国社会保险法》在官网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《住房公积金管理条例》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 15 条</b>　单位录用职工的，应当自录用之日起 30 日内向住房公积金管理中心办理缴存登记，并办理职工住房公积金账户的设立或者转移手续。</p>
+        <p><b>第 16 条</b>　职工住房公积金的月缴存额为职工本人上一年度月平均工资乘以职工住房公积金缴存比例。单位为职工缴存的住房公积金的月缴存额为职工本人上一年度月平均工资乘以单位住房公积金缴存比例。</p>
+        <p><b>第 18 条</b>　职工和单位住房公积金的缴存比例均不得低于职工上一年度月平均工资的 5%……</p>
+        <p><b>第 20 条</b>　单位应当按时、足额缴存住房公积金，不得逾期缴存或者少缴。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.gov.cn/gongbao/content/2019/content_5468901.htm" target="_blank" rel="noopener">《住房公积金管理条例》在官网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《职工带薪年休假条例》《工资支付暂行规定》相关条款</summary>
+      <div class="lawtext">
+        <p><b>年休假条例第 3 条</b>　职工累计工作已满 1 年不满 10 年的，年休假 5 天；已满 10 年不满 20 年的，年休假 10 天；已满 20 年的，年休假 15 天。</p>
+        <p><b>年休假条例第 5 条</b>　单位确因工作需要不能安排职工休年休假的，经职工本人同意，可以不安排职工休年休假。对职工应休未休的年休假天数，单位应当按照该职工日工资收入的 300% 支付年休假工资报酬。</p>
+        <p><b>工资支付暂行规定第 12 条</b>　非因劳动者原因造成单位停工、停产在一个工资支付周期内的，用人单位应按劳动合同规定的标准支付劳动者工资。超过一个工资支付周期的，若劳动者提供了正常劳动，则支付给劳动者的劳动报酬不得低于当地的最低工资标准；若劳动者没有提供正常劳动，应按国家有关规定办理。</p>
+        <p><b>工资支付暂行规定第 13 条</b>　用人单位安排劳动者延长工作时间的，支付不低于本人小时工资标准的 150%；休息日工作又不能补休的，支付不低于 200%；法定休假日工作的，支付不低于 300%。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.gov.cn/govweb/zwgk/2007-12/16/content_835228.htm" target="_blank" rel="noopener">《职工带薪年休假条例》 →</a>　|　<a class="lawlink" href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/bmgz/202011/t20201102_394693.html" target="_blank" rel="noopener">《工资支付暂行规定》 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《劳动争议调解仲裁法》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 6 条</b>　发生劳动争议，当事人对自己提出的主张，有责任提供证据。与争议事项有关的证据属于用人单位掌握管理的，用人单位应当提供；用人单位不提供的，应当承担不利后果。</p>
+        <p><b>第 27 条</b>　劳动争议申请仲裁的时效期间为一年。仲裁时效期间从当事人知道或者应当知道其权利被侵害之日起计算……劳动关系存续期间因拖欠劳动报酬发生争议的，劳动者申请仲裁不受本条第一款规定的仲裁时效期间的限制；但是，劳动关系终止的，应当自劳动关系终止之日起一年内提出。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.mohrss.gov.cn/SYrlzyhshbzb/ztzl/ldrszytjzc/fgzc/202207/t20220714_457857.html" target="_blank" rel="noopener">《劳动争议调解仲裁法》在官网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 44 条</b>　因用人单位作出的开除、除名、辞退、解除劳动合同、减少劳动报酬、计算劳动者工作年限等决定而发生的劳动争议，用人单位负举证责任。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.court.gov.cn/fabu/xiangqing/282121.html" target="_blank" rel="noopener">最高人民法院官网看全文 →</a>（法释〔2020〕26 号，2021 年 1 月 1 日起施行）</p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《妇女权益保障法》相关条款（2022 修订，2023 年 1 月 1 日起施行）</summary>
+      <div class="lawtext">
+        <p><b>第 48 条</b>　用人单位不得因结婚、怀孕、产假、哺乳等情形，降低女职工的工资和福利待遇，限制女职工晋职、晋级、评聘专业技术职称和职务，辞退女职工，单方解除劳动（聘用）合同或者服务协议。女职工在怀孕以及依法享受产假期间，劳动（聘用）合同或者服务协议期满的，劳动（聘用）合同或者服务协议期限自动延续至产假结束。但是，用人单位依法解除、终止劳动（聘用）合同、服务协议，或者女职工依法要求解除、终止劳动（聘用）合同、服务协议的除外。</p>
+        <p><b>第 83 条</b>　用人单位违反本法第四十三条和第四十八条规定的，由人力资源和社会保障部门责令改正；拒不改正或者情节严重的，处一万元以上五万元以下罚款。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="http://www.npc.gov.cn/c2/c30834/202210/t20221030_320091.html" target="_blank" rel="noopener">中国人大网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《女职工劳动保护特别规定》相关条款</summary>
+      <div class="lawtext">
+        <p><b>第 5 条</b>　用人单位不得因女职工怀孕、生育、哺乳降低其工资、予以辞退、与其解除劳动或者聘用合同。</p>
+        <p><b>第 6 条</b>　女职工在孕期不能适应原劳动的，用人单位应当根据医疗机构的证明，予以减轻劳动量或者安排其他能够适应的劳动。对怀孕 7 个月以上的女职工，用人单位不得延长劳动时间或者安排夜班劳动，并应当在劳动时间内安排一定的休息时间。怀孕女职工在劳动时间内进行产前检查，所需时间计入劳动时间。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.gov.cn/gongbao/content/2012/content_2136749.htm" target="_blank" rel="noopener">中国政府网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《劳动人事争议仲裁办案规则》相关条款（举证与调查取证）</summary>
+      <div class="lawtext">
+        <p><b>第 13 条</b>　当事人对自己提出的主张有责任提供证据。与争议事项有关的证据属于用人单位掌握管理的，用人单位应当提供；用人单位不提供的，应当承担不利后果。</p>
+        <p><b>第 16 条</b>　当事人因客观原因不能自行收集的证据，仲裁委员会可以根据当事人的申请，参照民事诉讼有关规定予以收集；仲裁委员会认为有必要的，也可以决定参照民事诉讼有关规定予以收集。</p>
+        <p><b>第 17 条</b>　仲裁委员会依法调查取证时，有关单位和个人应当协助配合。</p>
+        <p><b>第 18 条</b>　争议处理中涉及证据形式、证据提交、证据交换、证据质证、证据认定等事项，本规则未规定的，可以参照民事诉讼证据规则的有关规定执行。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.gov.cn/zhengce/2022-08/31/content_5711323.htm" target="_blank" rel="noopener">中国政府网看全文 →</a></p>
+      </div>
+    </details>
+    <details class="lawbook">
+      <summary>《最高人民法院关于民事诉讼证据的若干规定》相关条款（电子证据 / 拒不举证）</summary>
+      <div class="lawtext">
+        <p><b>第 14 条</b>　电子数据包括下列信息、电子文件：（一）网页、博客、微博客等网络平台发布的信息；（二）手机短信、电子邮件、即时通信、通讯群组等网络应用服务的通信信息；（三）用户注册信息、身份认证信息、电子交易记录、通信记录、登录日志等信息；（四）文档、图片、音频、视频、数字证书、计算机程序等电子文件；（五）其他以数字化形式存储、处理、传输的能够证明案件事实的信息。</p>
+        <p><b>第 15 条</b>　当事人以视听资料作为证据的，应当提供存储该视听资料的原始载体。当事人以电子数据作为证据的，应当提供原件。</p>
+        <p><b>第 95 条</b>　一方当事人控制证据无正当理由拒不提交，对待证事实负有举证责任的当事人主张该证据的内容不利于控制人的，人民法院可以认定该主张成立。</p>
+        <p class="srcbar">全文：<a class="lawlink" href="https://www.court.gov.cn/zixun/xiangqing/212721.html" target="_blank" rel="noopener">最高人民法院官网看全文 →</a>（法释〔2019〕19 号，2020 年 5 月 1 日起施行）</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    本页是自查用的常识整理，不构成法律意见，也不承诺任何结果。法条引自现行有效文本，具体适用以当地最新规定、司法解释和你的合同为准，请拨打 12333 或 12348 核对。<br>
+    你填的数字只在你的手机里计算，不上传、不保存，关掉即清空；页面仅记录匿名访问次数，用于统计有多少人用了这张卡。
+  </footer>
+  </section>
+  </main>
+</div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var state={kind:null,step2:null};
+/* 法条官方原文地址 —— 全部为 gov.cn / mohrss.gov.cn，逐个验证可访问 */
+var LAWSRC={
+ '住房公积金管理条例':'https://www.gov.cn/gongbao/content/2019/content_5468901.htm',
+ '职工带薪年休假条例':'https://www.gov.cn/govweb/zwgk/2007-12/16/content_835228.htm',
+ '年休假条例':'https://www.gov.cn/govweb/zwgk/2007-12/16/content_835228.htm',
+ '劳动争议调解仲裁法':'https://www.mohrss.gov.cn/SYrlzyhshbzb/ztzl/ldrszytjzc/fgzc/202207/t20220714_457857.html',
+ '工资支付暂行规定':'https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/bmgz/202011/t20201102_394693.html',
+ '劳动合同法':'https://www.gov.cn/gongbao/content/2007/content_711013.htm',
+ '社会保险法':'https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394629.html',
+ '妇女权益保障法':'http://www.npc.gov.cn/c2/c30834/202210/t20221030_320091.html',
+ '女职工劳动保护特别规定':'https://www.gov.cn/gongbao/content/2012/content_2136749.htm',
+ '劳动人事争议仲裁办案规则':'https://www.gov.cn/zhengce/2022-08/31/content_5711323.htm',
+ '最高人民法院关于审理劳动争议案件适用法律问题的解释（一）':'https://www.court.gov.cn/fabu/xiangqing/282121.html',
+ '最高人民法院关于民事诉讼证据的若干规定':'https://www.court.gov.cn/zixun/xiangqing/212721.html'
+};
+var LAWPRE={
+ '劳动合同法':'cl','社会保险法':'si','住房公积金管理条例':'hf',
+ '职工带薪年休假条例':'al','年休假条例':'al','劳动争议调解仲裁法':'ar','工资支付暂行规定':'wp',
+ '妇女权益保障法':'wr','女职工劳动保护特别规定':'nz','劳动人事争议仲裁办案规则':'ab',
+ '最高人民法院关于审理劳动争议案件适用法律问题的解释（一）':'js',
+ '最高人民法院关于民事诉讼证据的若干规定':'ev'
+};
+var LAWKEYS=Object.keys(LAWSRC).sort(function(a,b){return b.length-a.length;});
+var PREKEYS=Object.keys(LAWPRE).sort(function(a,b){return b.length-a.length;});
+/* 点法条 → 直接跳到本页原文区的对应条，展开并高亮；没收录则提示去官网 */
+function bindLawJump(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document&&!(t.tagName==='A'&&t.className&&t.className.indexOf('lawjump')>=0))t=t.parentNode;
+    if(!t||t===document)return;
+    e.preventDefault();
+    var ids=(t.getAttribute('data-ids')||'').split(','),found=[];
+    for(var i=0;i<ids.length;i++){
+      var el=document.getElementById(ids[i]);
+      if(!el)continue;
+      var d=el.closest?el.closest('details'):null;
+      if(d)d.open=true;
+      found.push(el);
+      el.classList.add('lawhi');
+      (function(x){setTimeout(function(){x.classList.remove('lawhi');},6000);})(el);
+    }
+    if(found.length){
+      var host=found[0].closest?found[0].closest('.resources'):null;
+      if(host)openResources();
+      setTimeout(function(){found[0].scrollIntoView({behavior:'smooth',block:'center'});},60);
+    }else{
+      toast('这一条原文没收录，点底部「在官网看全文」核对');
+    }
+  });
+}
+/* 给底部法律原文的每一条编号，供上面的跳转定位 */
+function initLawIds(){
+  var books=document.querySelectorAll('.lawbook');
+  for(var i=0;i<books.length;i++){
+    var sm=books[i].querySelector('summary');
+    var bookPre='';
+    for(var j=0;j<PREKEYS.length;j++){if(sm&&sm.textContent.indexOf(PREKEYS[j])>=0){bookPre=LAWPRE[PREKEYS[j]];break;}}
+    var ps=books[i].querySelectorAll('.lawtext p');
+    for(var k=0;k<ps.length;k++){
+      var t=ps[k].textContent,m=t.match(/第\s*(\d+)\s*条/);
+      if(!m)continue;
+      var pre=bookPre;
+      for(var q=0;q<PREKEYS.length;q++){if(t.indexOf(PREKEYS[q])>=0){pre=LAWPRE[PREKEYS[q]];break;}}
+      if(pre)ps[k].id='LB-'+pre+'-'+m[1];
+    }
+  }
+}
+/* 把"《XX法》第 N 条"整体变成可点链接：有条款号→跳本页原文；没有→去官网 */
+function linkify(root){
+  if(!root||!document.createTreeWalker)return;
+  var re=new RegExp('(《?)(?:中华人民共和国)?('+LAWKEYS.join('|')+')》?(\\s*第\\s*[0-9、，,\\s]+?\\s*条)?','g');
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  var nodes=[],nd;
+  while(nd=walker.nextNode()){nodes.push(nd);}
+  for(var i=0;i<nodes.length;i++){
+    var node=nodes[i],p=node.parentNode,txt=node.nodeValue;
+    if(!p||!txt||txt.length<3)continue;
+    if(p.nodeName==='A'&&p.className&&p.className.indexOf('lawlink')>=0)continue;
+    re.lastIndex=0;
+    if(!re.test(txt))continue;
+    re.lastIndex=0;
+    var frag=document.createDocumentFragment(),last=0,m,hit=false;
+    while((m=re.exec(txt))!==null){
+      hit=true;
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var name=m[2],clause=(m[3]||''),nums=(clause.match(/\d+/g)||[]);
+      var a=document.createElement('a');
+      a.className='lawlink';
+      if(nums.length&&LAWPRE[name]){
+        var ids=nums.map(function(n){return 'LB-'+LAWPRE[name]+'-'+n;});
+        a.className='lawlink lawjump';
+        a.href='#'+ids[0];
+        a.setAttribute('data-ids',ids.join(','));
+        a.textContent='《'+name+'》'+clause;
+      }else{
+        a.href=LAWSRC[name];a.target='_blank';a.rel='noopener';
+        a.textContent='《'+name+'》';
+      }
+      frag.appendChild(a);
+      last=m.index+m[0].length;
+    }
+    if(!hit)continue;
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    p.replaceChild(frag,node);
+  }
+}
+var LAW={
+  c35:'《劳动合同法》第 35 条',
+  c38:'《劳动合同法》第 38 条',
+  c46:'《劳动合同法》第 46 条',
+  c47:'《劳动合同法》第 47 条',
+  c50:'《劳动合同法》第 50 条',
+  c58:'《劳动合同法》第 58 条',
+  c65:'《劳动合同法》第 65 条',
+  c87:'《劳动合同法》第 87 条',
+  si60:'《社会保险法》第 60 条',
+  si63:'《社会保险法》第 63 条',
+  gj20:'《住房公积金管理条例》第 20 条',
+  yj5:'《职工带薪年休假条例》第 5 条'
+};
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(function(){t.classList.add('hidden');},2800);}
+
+function copyText(t,okMsg){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='absolute';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast(okMsg);}catch(e){toast('复制失败，请长按页面截图');}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){toast(okMsg);}).catch(fallback);
+  }else fallback();
+}
+
+function renderImage(blocks,filename){
+  var W=750,pad=48,maxW=W-pad*2;
+  var m=document.createElement('canvas');m.width=W;m.height=100;
+  var mc=m.getContext('2d');
+  var lines=[],y=pad;
+  blocks.forEach(function(b){
+    mc.font=(b.b?'600 ':'')+b.s+'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    var cur='',out=[];
+    for(var i=0;i<b.t.length;i++){
+      var ch=b.t.charAt(i);
+      if(mc.measureText(cur+ch).width>maxW&&cur){out.push(cur);cur=ch;}else cur+=ch;
+    }
+    if(cur)out.push(cur);
+    out.forEach(function(line){
+      lines.push({t:line,s:b.s,c:b.c,b:b.b,y:y});
+      y+=Math.round(b.s*1.65);
+    });
+    y+=b.g;
+  });
+  var H=y+pad;
+  var out=document.createElement('canvas');out.width=W;out.height=H;
+  var ctx=out.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#17607a';ctx.fillRect(0,0,W,10);
+  lines.forEach(function(l){
+    ctx.font=(l.b?'600 ':'')+l.s+'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillStyle=l.c;ctx.textBaseline='top';ctx.fillText(l.t,pad,l.y);
+  });
+  var a=document.createElement('a');
+  a.download=filename;a.href=out.toDataURL('image/png');
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('已生成图片；若没自动下载，直接长按页面截图');
+}
+
+document.querySelectorAll('#step1 .opt').forEach(function(b){
+  b.addEventListener('click',function(){
+    state.kind=b.dataset.kind;
+    state.step2=null;
+    document.querySelectorAll('#step1 .opt').forEach(function(x){x.classList.toggle('on',x===b);});
+    $('blkCompany').classList.toggle('hidden',state.kind!=='company');
+    $('blkSelf').classList.toggle('hidden',state.kind!=='self');
+    $('blkDispatch').classList.toggle('hidden',state.kind!=='dispatch');
+    $('blkPregnant').classList.toggle('hidden',state.kind!=='pregnant');
+    $('blkDemote').classList.toggle('hidden',state.kind!=='demote');
+    document.querySelectorAll('#step2 .opt').forEach(function(x){x.classList.remove('on');});
+    updateGo();
+    showView(2,'next');
+  });
+});
+document.querySelectorAll('#step2 .opt').forEach(function(b){
+  b.addEventListener('click',function(){
+    state.step2=b.dataset.v;
+    document.querySelectorAll('#step2 .opt').forEach(function(x){x.classList.toggle('on',x===b);});
+    updateGo();
+  });
+});
+function updateGo(){$('btnGo').disabled=!(state.kind&&state.step2);}
+function setStage(n){
+  var items=document.querySelectorAll('.progress li');
+  for(var i=0;i<items.length;i++){
+    var on=items[i].getAttribute('data-stage')===String(n);
+    items[i].classList.toggle('active',on);
+    if(on)items[i].setAttribute('aria-current','step');else items[i].removeAttribute('aria-current');
+  }
+}
+function openResources(){
+  var r=$('resources');if(!r)return;
+  r.classList.remove('hidden');
+  var a=$('btnResources'),b=$('railResources'),c=$('btnResourcesClose');
+  if(a)a.setAttribute('aria-expanded','true');
+  if(b)b.setAttribute('aria-expanded','true');
+  if(c)c.focus();
+}
+function closeResources(){
+  var r=$('resources');if(!r)return;
+  r.classList.add('hidden');
+  var a=$('btnResources'),b=$('railResources');
+  if(a)a.setAttribute('aria-expanded','false');
+  if(b)b.setAttribute('aria-expanded','false');
+}
+function showView(n,dir){
+  var views=[$('step1'),$('step2'),$('result')];
+  for(var i=0;i<views.length;i++){
+    var on=(i+1===n),v=views[i];
+    v.hidden=!on;
+    v.classList.remove('forward','backward');
+    if(on)v.classList.add(dir==='back'?'backward':'forward');
+  }
+  if(n<3)closeResources();
+  setStage(n);
+  var deck=document.querySelector('.deck');
+  if(deck)setTimeout(function(){deck.scrollIntoView({behavior:'smooth',block:'start'});},0);
+  var focusTarget=views[n-1]?views[n-1].querySelector('.q'):null;
+  if(focusTarget){if(!focusTarget.hasAttribute('tabindex'))focusTarget.setAttribute('tabindex','-1');setTimeout(function(){focusTarget.focus({preventScroll:true});},40);}
+}
+
+function isNoComp(){return state.kind==='self'&&state.step2==='other';}
+function isStandby(){return state.step2==='standby'||(state.kind==='pregnant'&&state.step2==='standby')||(state.kind==='demote'&&state.step2==='push');}
+
+function verdict(){
+  if(state.kind==='company'){
+    var v=state.step2;
+    if(v==='sign')return{
+      cls:'maybe',big:'能争取，但先别签那张纸',
+      note:'公司让你签的「自愿离职 / 协商解除」协议，一旦签了放弃主张的条款，后面很难再要钱。先要书面解除通知、存好工资流水和聊天记录，再谈金额。双方协商一致解除的，公司应当支付经济补偿。',
+      law:'依据：《劳动合同法》第 36 条（协商一致解除）、第 46 条第 2 项（公司提出协商解除应付补偿）、第 47 条（补偿标准）'
+    };
+    if(v==='paper')return{
+      cls:'yes',big:'可以争取经济补偿',
+      note:'有写明理由和日期的书面通知，是重要证据。能要多少看三点：解除有没有法定理由、有没有提前 30 天通知、程序是否合规。定性错了金额差好几倍，对照下面三档。',
+      law:'依据：《劳动合同法》第 39、40、41 条（合法解除情形）、第 47 条（补偿标准）、第 87 条（违法解除 2N）'
+    };
+    if(v==='oral')return{
+      cls:'maybe',big:'能争取，先要一张书面通知',
+      note:'口头通知、群里一句话都不算数。要求公司出具写明理由和日期的书面解除通知，同时照常考勤、别主动交辞职信。理由和程序决定是 N、N+1 还是 2N。',
+      law:'依据：《劳动合同法》第 50 条（解除应出具证明）、第 39、40、41 条（解除情形）、第 87 条（违法解除）'
+    };
+    if(v==='standby')return{
+      cls:'maybe',big:'异地待岗属变相逼退，别自己先走',
+      note:'单方把你调去很远的地方待岗、改工作地点，属于变更劳动合同，要双方协商一致、书面变更。你不同意，公司还不给你提供原岗位劳动条件的，你可以解除并主张经济补偿。关键：别主动写辞职，否则可能被算成你自己要走的。',
+      law:'依据：《劳动合同法》第 35 条（变更须协商一致）、第 38 条第 1 项（未提供劳动条件可解除）、第 46 条第 1 项；《工资支付暂行规定》第 12 条（待岗工资）'
+    };
+    return{
+      cls:'maybe',big:'只是吹风，先别慌也别动',
+      note:'还没正式通知、没让你签任何东西，就先照常上班、别主动交辞职信。等公司给出书面通知再判断；现在把工资流水、考勤、聊天记录存好，以备不时之需。',
+      law:'依据：《劳动合同法》第 37 条（主动辞职）；别自己先递交辞职信'
+    };
+  }
+  if(state.kind==='self'){
+    var v=state.step2;
+    if(v==='owe')return{
+      cls:'yes',big:'这种情况，可能可以要补偿',
+      note:'公司未及时足额支付劳动报酬，你以此为由提出解除劳动合同，可以主张经济补偿（一般是 N）。关键是留证据：工资流水、欠薪记录，以及写明解除原因的通知。',
+      law:'依据：《劳动合同法》第 38 条第 2 项（未及时足额支付报酬可解除）、第 46 条第 1 项（应付补偿）'
+    };
+    if(v==='nosocial')return{
+      cls:'yes',big:'这种情况，可能可以要补偿',
+      note:'公司未依法为你缴纳社会保险费，你以此为由提出解除劳动合同，可以主张经济补偿（一般是 N）。保留好社保查询记录，以及写明解除原因的通知。',
+      law:'依据：《劳动合同法》第 38 条第 3 项（未依法缴社保可解除）、第 46 条第 1 项（应付补偿）'
+    };
+    if(v==='standby')return{
+      cls:'maybe',big:'被待岗逼走，可以先主张被迫解除',
+      note:'公司单方调你去远方待岗、又不给你原岗位劳动条件，属于变更劳动合同未协商一致。你可以书面提出解除并说明理由（未提供劳动条件），据此主张经济补偿。别默默写"个人原因"辞职。',
+      law:'依据：《劳动合同法》第 35 条（变更须协商一致）、第 38 条第 1 项（未提供劳动条件）、第 46 条第 1 项；《工资支付暂行规定》第 12 条'
+    };
+    return{
+      cls:'no',big:'主动辞职一般没有经济补偿',
+      note:'但工资、没休的年假、奖金这几样一样都不能少，下面单独列给你。例外：如果公司欠薪、没缴社保，改按"被迫解除"提出，可能可以主张补偿。',
+      law:'依据：《劳动合同法》第 37 条（劳动者主动辞职）；第 46 条未把"个人原因辞职"列入应付补偿情形'
+    };
+  }
+  if(state.kind==='pregnant'){
+    var pv=state.step2;
+    if(pv==='fire')return{
+      cls:'yes',big:'三期被辞退，多半属于违法解除',
+      note:'孕期、产期、哺乳期受法律重点保护。公司不能因为你怀孕、生育、哺乳就辞退你，也不能拿「不胜任」「经济性裁员」「合同到期不续」当理由——法律明确这几种理由不能用在这三期。这种情况一般属于违法解除，你可以主张 2N（补偿标准的两倍），也可以不要钱、要求继续上班。注意：如果你有严重违纪（《劳动合同法》第 39 条），公司仍可能依法解除，这就要看它的证据扎不扎实。',
+      law:'依据：《劳动合同法》第 42 条第 4 项（三期不得按 40、41 条解除）、第 45 条（合同续延至情形消失）、第 48 条、第 87 条（违法解除 2N）；《妇女权益保障法》第 48 条；《女职工劳动保护特别规定》第 5 条'
+    };
+    if(pv==='demote')return{
+      cls:'maybe',big:'三期调岗降薪，公司说了不算',
+      note:'不能因为怀孕、产假、哺乳就给你降工资、调岗。变更岗位和工资要双方协商一致、书面确认，单方一纸通知原则上不生效。第一时间书面提出异议（邮件 / 微信留痕），别闷头领降薪后的工资拖很久——拖久了可能被当成「默认同意」。公司强行降薪的，你可以按「未及时足额支付报酬 / 未提供约定劳动条件」提出被迫解除、主张经济补偿（N）。',
+      law:'依据：《妇女权益保障法》第 48 条；《女职工劳动保护特别规定》第 5 条；《劳动合同法》第 35 条（变更须协商一致）、第 38 条第 1、2 项、第 46 条'
+    };
+    if(pv==='standby')return{
+      cls:'maybe',big:'不给活、收电脑逼你走，别主动辞职',
+      note:'三期不给安排工作、收走电脑、禁用账号、禁止打卡，属于不提供劳动条件、变相逼退。用自己手机拍照录像留痕（带日期），再发邮件 / 微信给 HR 确认「从哪天起不让我工作」。你可以书面提出被迫解除、主张经济补偿（N）；公司若因此辞退你，可能构成违法解除（2N）。关键是别自己写「个人原因」辞职。',
+      law:'依据：《劳动合同法》第 35 条、第 38 条第 1 项、第 46 条；《妇女权益保障法》第 48 条；《劳动人事争议仲裁办案规则》第 16、17 条（申请仲裁委调查取证）'
+    };
+    return{
+      cls:'maybe',big:'让你签协商解除，先别急着签',
+      note:'三期让你签「自愿离职 / 协商解除」，一旦签了放弃主张的条款，后面很难再要钱。先拿到书面材料，把怀孕 / 产假证明、工资流水、聊天记录留好，固定「公司知道你在三期」这件事，再谈金额。想要多少、怎么谈，对照下面几档。',
+      law:'依据：《劳动合同法》第 36 条（协商一致解除）、第 46 条第 2 项（公司提出协商解除应付补偿）；《妇女权益保障法》第 48 条'
+    };
+  }
+  if(state.kind==='demote'){
+    var dv=state.step2;
+    if(dv==='cut')return{
+      cls:'yes',big:'单方降薪原则上不生效，可要回差额',
+      note:'工资是劳动合同的核心内容，变更要双方协商一致、书面确认。公司单方通知降薪、你没同意的，原则上不生效，少发的部分可以要回来。第一时间书面提出异议（邮件 / 微信留痕），别闷头领降薪工资拖很久——拖久了可能被当成「默认同意」。公司强降或因此辞你的，可按「未及时足额支付报酬」被迫解除要经济补偿（N）；只凭一句调岗就辞你的，可能是违法解除（2N）。',
+      law:'依据：《劳动合同法》第 35 条（变更须协商一致书面）、第 38 条第 2 项、第 46 条、第 87 条'
+    };
+    if(dv==='post')return{
+      cls:'maybe',big:'只有一纸调岗通知，先书面说不同意',
+      note:'换岗属于变更劳动合同，要协商一致、书面确认。单方通知、你没同意的，原则上不生效。立刻用邮件 / 微信书面回复「不同意单方调岗，要求按原合同履行」，并保留你还在原岗位工作的证据。别默默去新岗位、别闷头领降薪工资——拖久了可能被认定默认同意。',
+      law:'依据：《劳动合同法》第 35 条（变更须协商一致）、第 38 条第 1 项（未提供约定劳动条件可解除）'
+    };
+    if(dv==='push')return{
+      cls:'maybe',big:'调去远方逼你走，别主动辞职',
+      note:'调去很远的地方、边缘化、不给活，属于变更劳动合同没协商一致、变相逼退。书面提出异议、要求恢复原岗位劳动条件，留好异议记录和被停工作条件的照片。你可以书面提出被迫解除、主张经济补偿（N）；公司因此辞你的，可能构成违法解除（2N）。关键是别写「个人原因」辞职。',
+      law:'依据：《劳动合同法》第 35 条、第 38 条第 1 项、第 46 条；《劳动人事争议仲裁办案规则》第 16、17 条'
+    };
+    return{
+      cls:'maybe',big:'说你不胜任才调岗降薪？让它拿证据',
+      note:'「不胜任调岗降薪」要满足一整串条件：有公示过的考核标准 → 客观考核证明你不胜任 → 经过培训或调岗 → 之后仍不胜任。这些证据依法由公司举证，不是你自证清白。公司拿不出考核制度、考核结果、培训调岗记录，单方降薪就不合法。你可以要回少发的工资，或按第 38 条被迫解除主张经济补偿（N）。',
+      law:'依据：《劳动合同法》第 40 条第 2 项；《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第 44 条（公司负举证责任）；《劳动争议调解仲裁法》第 6 条'
+    };
+  }
+  var v=state.step2;
+  if(v==='fire')return{
+    cls:'yes',big:'可以争取经济补偿',
+    note:'解除你劳动合同的是派遣公司——跟你签合同的那家，它才是法定用人单位、补偿主体。用工单位违法退回、给你造成损失的，派遣公司和用工单位承担连带责任。',
+    law:'依据：《劳动合同法》第 58 条（派遣公司是用人单位）、第 46、47 条（补偿）、第 92 条（连带责任）'
+  };
+  if(v==='standby')return{
+    cls:'maybe',big:'无工作期间，派遣公司也得按月发钱',
+    note:'派遣公司不解除、让你待岗或没安排工作，属于"无工作期间"，它要按当地最低工资标准按月支付报酬。只有派遣公司真正解除时，才产生经济补偿；如果它用待岗逼你自己走，别主动辞。',
+    law:'依据：《劳动合同法》第 58 条第 2 款（无工作期间按最低工资支付）、第 65 条（退回≠解除）'
+  };
+  if(v==='back')return{
+    cls:'maybe',big:'先分清「退回」和「解除」',
+    note:'用工单位把你退回，不等于解除劳动合同。退回后没安排新岗位的那段时间，派遣公司也得按月发钱（不低于当地最低工资）。只有派遣公司真正解除时才产生经济补偿。',
+    law:'依据：《劳动合同法》第 58 条第 2 款（无工作期间报酬）、第 65 条第 2 款（退回情形）'
+  };
+  return{
+    cls:'maybe',big:'先搞清楚谁解除、谁赔偿',
+    note:'跟你签合同的是派遣公司，它才是法定用人单位。先把书面材料拿到手，确认是"退回"还是"解除"，再谈补偿。',
+    law:'依据：《劳动合同法》第 58 条（派遣公司是用人单位）、第 65 条（退回与解除）'
+  };
+}
+
+function likelyTier(){
+  if(state.kind==='self')return state.step2==='other'?null:'N';
+  if(state.kind==='dispatch')return state.step2==='fire'?'N':null;
+  if(state.kind==='pregnant')return state.step2==='fire'?'2N':null;
+  if(state.kind==='demote')return state.step2==='cut'?'N':null;
+  return (state.step2==='sign'||state.step2==='paper')?'N':null;
+}
+function wants(){
+  if(isNoComp())return[
+    {t:'离职当月工资 + 未结加班费',law:'《劳动合同法》第 30 条；《工资支付暂行规定》第 13 条'},
+    {t:'没休的年假折算（已发正常工资的，补 200% 差额）',law:'《职工带薪年休假条例》第 5 条；实施办法第 10、12 条'},
+    {t:'奖金 / 绩效按约定或按在职时间比例',law:'《劳动合同法》第 30 条；工资总额口径含奖金'},
+    {t:'社保公积金缴到离职当月，并核对缴费基数',law:'《社会保险法》第 60 条；《住房公积金管理条例》第 20 条'}
+  ];
+  var a=[
+    {t:'解除 / 终止的书面通知（写清理由和日期）',law:'《劳动合同法》第 50 条'},
+    {t:'离职当月工资 + 未结加班费',law:'《劳动合同法》第 30 条；《工资支付暂行规定》第 13 条'},
+    {t:'没休的年假折算（已发正常工资的，补 200% 差额）',law:'《职工带薪年休假条例》第 5 条'},
+    {t:'奖金 / 绩效按约定或按在职时间比例',law:'《劳动合同法》第 30 条；工资总额口径含奖金'},
+    {t:'经济补偿或赔偿金（按对应档位主张）',law:'《劳动合同法》第 46、47、87 条'},
+    {t:'社保公积金缴到离职当月，并核对缴费基数',law:'《社会保险法》第 60 条；《住房公积金管理条例》第 20 条'}
+  ];
+  if(state.kind==='dispatch')a[4]={t:'经济补偿由派遣公司承担；用工单位违法退回造成损失的，可一并主张',law:'《劳动合同法》第 58、92 条'};
+  if(state.kind==='pregnant'){
+    a[4]={t:'违法解除赔偿金 2N，或要求继续上班（二选一）',law:'《劳动合同法》第 48、87 条；《妇女权益保障法》第 48 条'};
+    a.push({t:'产假工资 / 生育津贴，未休的产假折算',law:'《女职工劳动保护特别规定》第 7、8 条'});
+  }
+  if(state.kind==='demote'){
+    a.unshift({t:'被单方降掉或少发的工资，要求补齐差额',law:'《劳动合同法》第 35 条（单方变更不生效）、第 30 条'});
+  }
+  return a;
+}
+function donts(){
+  if(isNoComp())return[
+    '辞职信简单写「因个人原因辞职」，别写放弃权利的话',
+    '别删聊天记录、别急着退群，工资流水、考勤先备份',
+    '别拖：如果发现公司欠薪欠社保，仲裁时效只有 1 年'
+  ];
+  if(state.kind==='pregnant')return[
+    '别在「自愿离职 / 协商解除协议」上签字——三期的身份一旦签掉放弃条款很难再要',
+    '别主动写辞职、别口头认「我自己要走」；把怀孕 / 产假证明和「公司知道你三期」的证据留好',
+    '别拖：仲裁时效 1 年；生育津贴、产假工资单独主张，别被一口价打包'
+  ];
+  if(state.kind==='demote')return[
+    '别闷头领降薪后的工资、别默默去新岗位超过一段时间——可能被当成「默认同意」',
+    '第一时间用邮件 / 微信书面写「不同意单方调岗降薪，要求按原合同履行」，留痕',
+    '别主动写辞职；别删调岗通知、工资条、沟通记录，这些是证明单方变更的关键'
+  ];
+  return [
+    '别在「自愿离职 / 协商解除协议」上签字，尤其含「放弃一切主张」条款的',
+    '别删聊天记录、别急着退群，工资流水、考勤、通知、工牌先备份',
+    '别拖：仲裁时效 1 年，从你知道或应当知道权利被侵害之日起算'
+  ];
+}
+// 折算补偿月数：满年 + 零头月（>=6 计 1 个月，>0 且 <6 计半个月）
+function convMonths(y,m){
+  var add = m>=6 ? 1 : (m>0 ? 0.5 : 0);
+  return y + add;
+}
+function money(n){return '¥'+Math.round(n).toLocaleString('zh-CN');}
+function estimate(){
+  var e=$('est'),cn=$('capNote');
+  if(isNoComp()){
+    if(e){e.className='est';e.textContent='你这档一般不算补偿金，重点看下面几项单独主张的钱';}
+    return null;
+  }
+  var y=parseInt($('years').value,10),mo=parseInt($('months').value,10);
+  var s=parseFloat($('salary').value);
+  var avg=parseFloat($('avgwage').value);
+  if(isNaN(y)||y<0)y=0;
+  if(isNaN(mo)||mo<0)mo=0;
+  if(mo>11)mo=11;
+  if(!(s>0)||!isFinite(s)||(y===0&&mo===0)){
+    e.className='est';e.textContent='填完自动显示折算月数和三档金额';
+    if(cn)cn.innerHTML='月薪超过当地上年度职工月平均工资 3 倍的，会按 3 倍封顶、年限最多 12 年（《劳动合同法》第 47 条第 2 款）。';
+    return null;
+  }
+  var mN=convMonths(y,mo);
+  var sUse=s,capHit=false,yearCap=false;
+  if(avg>0&&s>avg*3){sUse=avg*3;capHit=true;}
+  if(capHit&&mN>12){mN=12;yearCap=true;}
+  var base=mN*sUse;
+  var n1=base+sUse;
+  var n2=2*base;
+  var tier=likelyTier();
+  e.className='est on';
+  var html='';
+  html+='<div class="est-head">估算了一下，你能拿到的赔偿金额是：<span class="hint">下面按 N / N+1 / 2N 三档列，看公司属于哪种情况</span></div>';
+  html+='<div class="mrow"><span class="mlbl">折算补偿月数</span><span class="mval">'+mN+' 个月</span></div>';
+  html+='<div class="mrow"><span class="mlbl"><span class="tier-no">1</span><b class="tname">N</b>（经济补偿）'+ (tier==='N'?'　← 你大概率在这档':'') +'<span class="mnote wnote">'+mN+' 个月 × 月均工资</span></span><span class="mval">'+money(base)+'</span></div>';
+  html+='<div class="mrow"><span class="mlbl"><span class="tier-no">2</span><b class="tname">N+1</b>（经济补偿＋代通知金）<span class="mnote wnote">第 40 条三种情况，且公司未提前 30 天通知，才多这 1 个月：</span><span class="mnote wnote cond">① 生病或非因工负伤，医疗期满后原工作、另安排的工作都干不了</span><span class="mnote wnote cond">② 不胜任工作，培训或者调岗后仍不胜任</span><span class="mnote wnote cond">③ 客观情况发生重大变化，合同没法履行、协商变更没谈成</span></span><span class="mval">'+money(n1)+'</span></div>';
+  html+='<div class="mrow"><span class="mlbl"><span class="tier-no w">3</span><b class="tname w">2N</b>（违法解除赔偿金）'+(tier==='2N'?'　← 你大概率在这档':'')+'<span class="mnote wnote">公司拿不出合法理由解除时主张'+(state.kind==='pregnant'?'；三期被辞退一般按这一档':'')+'</span></span><span class="mval warn2">'+money(n2)+'</span></div>';
+  e.innerHTML=html;
+  if(cn){
+    if(capHit){
+      cn.innerHTML='<b>已按封顶计</b>：你月薪超过当地社平 3 倍，计发基数用 '+money(sUse)+'（＝社平 '+money(avg)+' × 3），年限最多 12 年'+(yearCap?'，你的年限已超 12 年、按 12 年算':'')+'。依据：《劳动合同法》第 47 条第 2 款。';
+    }else if(avg>0){
+      cn.innerHTML='你的月薪没超过社平 3 倍（'+money(avg)+' × 3 = '+money(avg*3)+'），按实际月均工资算，不封顶。依据：《劳动合同法》第 47 条。';
+    }else{
+      cn.innerHTML='月薪超过当地上年度职工月平均工资 3 倍的，会按 3 倍封顶、年限最多 12 年（《劳动合同法》第 47 条第 2 款）。不确定当地社平就留空，按普通算。';
+    }
+    linkify(cn);
+  }
+  return {mN:mN,base:base,s:sUse,n1:n1,n2:n2,capped:capHit};
+}
+function updateSb(){
+  var sel=$('prov'),v=sel.value;
+  var txt=v?('（当地第一档约 '+money(+v)+'）'):'';
+  var a=$('sbMin'),b=$('sbMin2');
+  if(a)a.textContent=txt;
+  if(b)b.textContent=txt;
+}
+$('prov').addEventListener('change',function(){
+  var v=this.value,n=this.options[this.selectedIndex].text;
+  var box=$('provNote');
+  if(!v){box.style.display='none';updateSb();return;}
+  box.style.display='block';
+  box.innerHTML='你选的 <b>'+n+'</b>：月最低工资第一档 <b>'+money(+v)+'</b>（截至 2026 年 10 月 1 日，人社部）。'
+    +'省内分档，这里取最高档，你所在城市可能适用第二、三档，打 12333 可确认。'
+    +'这个数只影响「待岗工资下限」，不影响补偿金。'
+    +'<a class="lawlink" href="https://www.mohrss.gov.cn/SYrlzyhshbzb/laodongguanxi_/fwyd/202610/t20261008_585187.html" target="_blank" rel="noopener">看官方标准表 →</a>';
+  updateSb();
+});
+$('years').addEventListener('input',estimate);
+$('months').addEventListener('input',estimate);
+$('salary').addEventListener('input',estimate);
+$('avgwage').addEventListener('input',estimate);
+$('btnGo').addEventListener('click',function(){
+  var v=verdict(),noComp=isNoComp(),sb=isStandby();
+  $('verdict').className='verdict '+v.cls;
+  $('verdict').textContent=v.big;
+  $('rcNote').textContent=v.note;
+  $('rcLaw').innerHTML='<span class="law-tag">'+v.law+'</span>';
+  $('tierBlock').classList.toggle('hidden',noComp);
+  $('calcBlock').classList.toggle('hidden',noComp);
+  $('standbyBlock').style.display=sb?'block':'none';
+  $('wantLabel').textContent=noComp?'照样能要的 4 样 · 别漏':'你该要的 '+wants().length+' 样 · 逐条对着要';
+  $('wantList').innerHTML=wants().map(function(x){return '<li>'+x.t+'<div class="li-law">依据：'+x.law+'</div></li>';}).join('');
+  $('dontList').innerHTML=donts().map(function(x){return '<li>'+x+'</li>';}).join('');
+  showView(3,'next');
+  estimate();
+  linkify($('resultCard'));
+  linkify($('talk'));
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('btnPrev2').addEventListener('click',function(){showView(1,'back');});
+$('btnResources').addEventListener('click',function(){openResources();$('resources').scrollIntoView({behavior:'smooth',block:'start'});});
+$('railResources').addEventListener('click',function(){openResources();$('resources').scrollIntoView({behavior:'smooth',block:'start'});});
+$('btnResourcesClose').addEventListener('click',function(){closeResources();$('btnResources').focus();});
+$('railRestart').addEventListener('click',function(){showView(1,'back');});
+$('btnBack').addEventListener('click',function(){
+  showView(1,'back');
+});
+function textVersion(){
+  var v=verdict(),es=estimate(),noComp=isNoComp();
+  var L=['【离职权益自查卡】','',v.big,'',v.note,'',v.law];
+  if(!noComp){
+    L.push('','— 三档补偿（依据《劳动合同法》第 47 条）—',
+      'N：合法解除或协商一致解除，按工作年限算补偿',
+      'N+1：第40条三种情形且未提前30天通知，多1个月代通知金',
+      '  三种情形：①医疗期满后原工作、另安排工作都干不了；②不胜任，培训或调岗后仍不胜任；③客观情况重大变化、协商变更没谈成',
+      '2N：违法解除，按补偿标准两倍赔；也可要求继续上班');
+    if(es){
+      L.push('','粗估（不含年假/奖金/加班/社保差额）：',
+        '折算 '+es.mN+' 个月',
+        'N = '+money(es.base),
+        'N+1 = '+money(es.n1),
+        '2N = '+money(es.n2));
+      if(es.capped)L.push('（月薪超当地社平 3 倍，已按 3 倍封顶计发，年限最多 12 年）');
+    }
+  }
+  L.push('','— '+(noComp?'照样能要的 4 样':'你该要的 '+wants().length+' 样')+' —');
+  wants().forEach(function(x,i){L.push((i+1)+'. '+x.t+'（依据：'+x.law+'）');});
+  L.push('','— 现在别做的 3 件事 —');
+  donts().forEach(function(x,i){L.push((i+1)+'. '+x);});
+  L.push('','— 现在就存好这些证据（★越早越好）—',
+    '★劳动合同（证明入职日期、岗位、工资约定）',
+    '★近12个月工资流水（算补偿基数；银行App导出或打印盖章）',
+    '★考勤/排班/加班审批（证明出勤与加班，账号停用前先导出）',
+    '★聊天记录/工作群（辞退、调岗、承诺金额；录屏留存、别退群别删）',
+    '★书面解除通知（写明理由和日期；口头不算，主动要书面）',
+    ' 社保公积金缴费记录（核对足额与基数）',
+    ' 工牌/工作证/名片/工作邮件（辅助证明劳动关系）',
+    ' 绩效考核/培训/调岗记录（公司说「不胜任」时对质用）');
+  L.push('','— 取证困难：收不到证据怎么办 —',
+    '① 证据在公司手里就该公司出：工资、考勤、考核、监控、电脑文件都属于单位掌握的证据，它不提供要承担不利后果（调解仲裁法第6条、仲裁办案规则第13条、民事证据规定第95条）。',
+    '② 收走电脑、禁打卡、不让带手机，本身就能当证据：用自己手机拍照录像（带日期），并发邮件/微信给HR确认「从哪天起不让我工作」。',
+    '③ 自己拿不到的，书面申请仲裁委调查收集（仲裁办案规则第16、17条）；录音、微信、截图都能用，但要留原始手机（民事证据规定第14、15条）。');
+  L.push('','— 公司说「你不胜任」怎么办 —',
+    '别急着认。不胜任解除必须：有公示的考核标准 → 客观考核证明不胜任 → 经过培训或调岗 → 之后仍不胜任，少一环都不合法。',
+    '这些证据依法由公司举证（司法解释一第44条、调解仲裁法第6条）。要求书面说明，别主动承认「我不胜任」；公司拿不出证据就是违法解除（2N）。');
+  L.push('','仲裁时效 1 年（《劳动争议调解仲裁法》第 27 条）· 核对：12333 / 12348 / 当地劳动仲裁委');
+  L.push('仅供自查，不构成法律意见，具体以当地最新规定和你的合同为准。');
+  return L.join('\n');
+}
+$('btnCopy').addEventListener('click',function(){copyText(textVersion(),'已复制，去粘贴给朋友吧');});
+$('btnImg').addEventListener('click',function(){
+  try{
+    var es=estimate(),v=verdict(),noComp=isNoComp();
+    var blocks=[
+      {t:'离职权益自查卡',s:22,c:'#17607a',g:16,b:true},
+      {t:v.big,s:30,c:v.cls==='maybe'?'#a8461a':(v.cls==='no'?'#5b6a75':'#17607a'),g:10,b:true},
+      {t:v.note,s:20,c:'#5b6a75',g:14},
+      {t:v.law,s:16,c:'#6b4c9a',g:22}
+    ];
+    if(!noComp){
+      blocks.push({t:'三档补偿（依据《劳动合同法》第47条）',s:22,c:'#17607a',g:10,b:true});
+      blocks.push({t:'N   合法解除或协商一致解除',s:20,c:'#1b2730',g:6});
+      blocks.push({t:'N+1   第40条三种情形且未提前30天通知，多1个月',s:20,c:'#1b2730',g:6});
+      blocks.push({t:'三种：①医疗期满后原工作、另安排工作都干不了 ②不胜任，培训或调岗后仍不胜任 ③客观情况重大变化、协商变更没谈成',s:14,c:'#5b6a75',g:6});
+      blocks.push({t:'2N   违法解除，补偿标准的两倍',s:20,c:'#1b2730',g:20});
+      if(es){
+        blocks.push({t:'折算 '+es.mN+' 个月：',s:20,c:'#17607a',g:8,b:true});
+        blocks.push({t:'N = '+money(es.base),s:20,c:'#1b2730',g:6});
+        blocks.push({t:'N+1 = '+money(es.n1),s:20,c:'#1b2730',g:6});
+        blocks.push({t:'2N = '+money(es.n2),s:20,c:'#1b2730',g:es.capped?6:20});
+        if(es.capped)blocks.push({t:'月薪超当地社平3倍，已按3倍封顶、年限最多12年',s:17,c:'#5b6a75',g:20});
+      }
+    }
+    blocks.push({t:(noComp?'照样能要的 4 样':'你该要的 '+wants().length+' 样'),s:22,c:'#17607a',g:10,b:true});
+    wants().forEach(function(x,i){blocks.push({t:(i+1)+'. '+x.t,s:19,c:'#1b2730',g:6});});
+    blocks.push({t:'现在别做的 3 件事',s:22,c:'#a8461a',g:10,b:true});
+    donts().forEach(function(x,i){blocks.push({t:(i+1)+'. '+x,s:19,c:'#1b2730',g:6});});
+    blocks.push({t:'★ 现在就存好证据',s:21,c:'#a8461a',g:10,b:true});
+    blocks.push({t:'★劳动合同 ★近12个月工资流水 ★考勤/加班记录 ★聊天记录/工作群 ★书面解除通知',s:16,c:'#1b2730',g:5});
+    blocks.push({t:'取证难？公司手里的证据（工资/考勤/考核/电脑文件）该公司出，不提供担不利后果（调解仲裁法第6条）。',s:15,c:'#5b6a75',g:6});
+    blocks.push({t:'收走电脑、禁打卡、不让带手机，用自己手机拍照录像+发邮件给HR确认。拿不到的申请仲裁委调取（办案规则第16、17条）。',s:15,c:'#5b6a75',g:6});
+    blocks.push({t:'公司说「你不胜任」？证据依法由公司出（司法解释一第44条）。拿不出就是违法解除2N，别主动认。',s:15,c:'#5b6a75',g:18});
+    blocks.push({t:'仲裁时效1年（劳动争议调解仲裁法第27条）· 12333 / 12348',s:18,c:'#5b6a75',g:10});
+    blocks.push({t:'仅供自查，不构成法律意见，具体以当地最新规定和你的合同为准。',s:17,c:'#5b6a75',g:8});
+    renderImage(blocks,'离职自查卡.png');
+  }catch(e){toast('生成失败，直接长按页面截图即可');}
+});
+initLawIds();
+bindLawJump();
+linkify(document.querySelector('.wrap'));
+</script>
+</body>
+</html>
